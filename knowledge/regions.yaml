@@ -84,11 +84,15 @@ regions:
     related_conditions:
       - ADHD
       - Huntington disease
+      - Parkinson disease
+      - Dementia
+      - Obsessive-compulsive disorder
+      - Schizophrenia
     references:
       - url: https://www.ncbi.nlm.nih.gov/books/NBK557407/
         evidence_type: review
         scope: functional
-        claim: O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo.
+        claim: O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo. O mesmo capítulo afirma que disfunção do caudado foi implicada em Huntington, Parkinson, várias formas de demência, ADHD, transtorno bipolar, transtorno obsessivo-compulsivo e esquizofrenia — afirmação de revisão, não achado volumétrico; não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
       - url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
         evidence_type: review

@@ -20,6 +20,7 @@ Transtorno bipolar é um transtorno do humor crônico e heterogêneo, caracteriz
 | Região | Claim | Fonte | Conferido |
 |---|---|---|---|
 | [Amígdala](../entities/amygdala.md) | Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles. | [34038834](https://pubmed.ncbi.nlm.nih.gov/34038834/) | 2026-12 |
+| [Núcleo caudado](../entities/caudate.md) | O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo. O mesmo capítulo afirma que disfunção do caudado foi implicada em Huntington, Parkinson, várias formas de demência, ADHD, transtorno bipolar, transtorno obsessivo-compulsivo e esquizofrenia — afirmação de revisão, não achado volumétrico; não usar como equivalência para NA_Psychosis. | [NBK557407](https://www.ncbi.nlm.nih.gov/books/NBK557407/) | 2026-12 |
 | [Hipocampo](../entities/hippocampus.md) | Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles. | [34038834](https://pubmed.ncbi.nlm.nih.gov/34038834/) | 2026-12 |
 | [Hipocampo](../entities/hippocampus.md) | Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,232; P=3,50e-7). | [26857596](https://pubmed.ncbi.nlm.nih.gov/26857596/) | 2026-12 |
 | [Tálamo](../entities/thalamus.md) | Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,148; P=4,27e-3), junto com o hipocampo (d=-0,232) e ventrículos laterais aumentados; os autores recomendam cautela na interpretação. | [26857596](https://pubmed.ncbi.nlm.nih.gov/26857596/) | 2026-12 |
@@ -28,6 +29,7 @@ Transtorno bipolar é um transtorno do humor crônico e heterogêneo, caracteriz
 
 - O Hibar et al. 2016 mediu oito estruturas subcorticais e só encontrou diferenças em hipocampo, tálamo e ventrículos laterais: **nenhuma diferença no globo pálido**.
 - O Angelescu et al. 2021 encontrou maior **variabilidade** em amígdala e hipocampo, além de hipocampo menor — variabilidade não é o mesmo que diferença de média.
+- A linha do caudado é afirmação de revisão, não achado volumétrico.
 
 ## Limites de interpretação
 

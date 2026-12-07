@@ -19,11 +19,12 @@ Doença de Huntington é um transtorno neurodegenerativo hereditário, de heran�
 
 | Região | Claim | Fonte | Conferido |
 |---|---|---|---|
+| [Núcleo caudado](../entities/caudate.md) | O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo. O mesmo capítulo afirma que disfunção do caudado foi implicada em Huntington, Parkinson, várias formas de demência, ADHD, transtorno bipolar, transtorno obsessivo-compulsivo e esquizofrenia — afirmação de revisão, não achado volumétrico; não usar como equivalência para NA_Psychosis. | [NBK557407](https://www.ncbi.nlm.nih.gov/books/NBK557407/) | 2026-12 |
 | [Núcleo caudado](../entities/caudate.md) | Em Huntington (28 estudos de VBM; 1811 portadoras da mutação, 1150 pré-sintomáticas e 560 sintomáticas, e 969 controles), houve redução de substância cinzenta no caudado bilateral já nos pré-sintomáticos, e a atrofia do caudado apareceu associada a idade, ao comprimento médio das repetições CAG e à carga da doença. | [38953592](https://pubmed.ncbi.nlm.nih.gov/38953592/) | 2026-12 |
 
 ## Por que esta condição aparece na base
 
-A única referência é o Wang et al. 2024 (PMID 38953592), que sustenta `Huntington disease` em `related_conditions` do caudado. O capítulo do StatPearls sobre o caudado também lista Parkinson, demências, TOC e esquizofrenia — essas condições **não** foram incorporadas ao cartão.
+Duas fontes a mencionam: o Wang et al. 2024 (PMID 38953592), que sustenta a condição no caudado com achado volumétrico, e o capítulo de revisão do caudado (NBK557407), que a lista entre as patologias em que a disfunção do caudado foi implicada.
 
 ## Limites de interpretação
 

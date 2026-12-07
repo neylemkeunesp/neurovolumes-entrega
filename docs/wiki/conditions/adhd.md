@@ -21,13 +21,14 @@ ADHD é uma condição psiquiátrica reconhecida há décadas por afetar a capac
 |---|---|---|---|
 | [Núcleo accumbens](../entities/nucleus-accumbens.md) | Em ADHD, uma meta-análise (ENIGMA) encontrou volume de accumbens menor que em controles, com efeito pequeno. | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | 2026-12 |
 | [Amígdala](../entities/amygdala.md) | Em ADHD, uma meta-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno. | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | 2026-12 |
+| [Núcleo caudado](../entities/caudate.md) | O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo. O mesmo capítulo afirma que disfunção do caudado foi implicada em Huntington, Parkinson, várias formas de demência, ADHD, transtorno bipolar, transtorno obsessivo-compulsivo e esquizofrenia — afirmação de revisão, não achado volumétrico; não usar como equivalência para NA_Psychosis. | [NBK557407](https://www.ncbi.nlm.nih.gov/books/NBK557407/) | 2026-12 |
 | [Núcleo caudado](../entities/caudate.md) | Em ADHD, uma meta-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno. | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | 2026-12 |
 | [Hipocampo](../entities/hippocampus.md) | Em ADHD, uma meta-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno. | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | 2026-12 |
 | [Putâmen](../entities/putamen.md) | Em ADHD, uma meta-análise (ENIGMA) encontrou volume putaminal menor que em controles, com efeito pequeno. | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | 2026-12 |
 
 ## O que não foi conferido
 
-Os tamanhos de efeito das cinco claims de ADHD vêm do Hoogman et al. 2017 (PMID 28219628), cujo título, periódico e desenho foram conferidos, mas **não os números**. Enquanto isso, essas claims valem como hipótese, não como achado.
+Os tamanhos de efeito das claims de ADHD do Hoogman et al. 2017 (PMID 28219628) não foram conferidos: título, periódico e desenho sim, números não. A linha do caudado vem do capítulo de revisão do caudado e é afirmação de revisão, não achado volumétrico.
 
 ## Limites de interpretação
 

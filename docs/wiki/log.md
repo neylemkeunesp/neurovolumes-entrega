@@ -24,3 +24,7 @@
 - Criada `conditions/rotulos-do-conjunto.md`, que registra os cinco rótulos preservados literalmente e proíbe a equivalência entre `NA_Psychosis` e esquizofrenia
 - `raw/verified-sources.md` recebeu as quatro fontes e a nota de escopo da leitura
 - `SCHEMA.md` atualizado: diretório `conditions/`, linha de fonte e tags `condicao` e `rotulo-do-conjunto`
+
+## [2026-12-07] update | Condições do caudado
+- O caudado ganha Parkinson disease, Dementia, Obsessive-compulsive disorder e Schizophrenia, sustentadas pelo capítulo de revisão do caudado (NBK557407), com a ressalva de que é afirmação de revisão e não achado volumétrico
+- Regeneradas as páginas de entidade, a comparação e as páginas de condição; a auditoria de condições foi ampliada com sinônimos EN→PT-BR e continua sem pendências
