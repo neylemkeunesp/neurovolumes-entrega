@@ -22,12 +22,12 @@ regions:
         claim: O estriado ventral, que inclui o núcleo accumbens, participa de funções límbicas de recompensa e aversão.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
-        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume de accumbens menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume de accumbens menor que em controles, com efeito pequeno.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o accumbens foi menor que em controles (d=-0,25); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
@@ -52,9 +52,9 @@ regions:
         claim: A amígdala participa de respostas emocionais, medo, ansiedade, agressividade, memória e tomada de decisão.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
-        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
         evidence_type: meta-analysis
@@ -62,7 +62,7 @@ regions:
         claim: Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), a amígdala foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
@@ -86,9 +86,9 @@ regions:
         claim: O caudado integra os circuitos corticoestriatais e participa de controle motor e funções executivas.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
-        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno.
         accessed: 2026-12
 
   - id: hippocampus
@@ -111,9 +111,9 @@ regions:
         claim: O hipocampo é importante para a consolidação de memória e para memória espacial.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
-        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
         evidence_type: meta-analysis
@@ -121,12 +121,12 @@ regions:
         claim: Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,232; P=3,50e-7).
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,46); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
@@ -140,7 +140,7 @@ regions:
     related_conditions: []
     references:
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o globo pálido foi maior que em controles (d=0,21), direção oposta às demais regiões; vale apenas se o mapeamento de Lpal/Rpal for confirmado.
         accessed: 2026-12
@@ -158,6 +158,7 @@ regions:
       - Integração de informações corticoestriatais
     related_conditions:
       - ADHD
+      - Psychotic disorders
     references:
       - url: https://www.ncbi.nlm.nih.gov/books/NBK542170/
         evidence_type: review
@@ -165,9 +166,14 @@ regions:
         claim: O putâmen participa de aprendizagem, controle motor, fala, recompensa, cognição e dependência.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
-        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume putaminal menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume putaminal menor que em controles, com efeito pequeno.
+        accessed: 2026-12
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o abstract não inclui o putâmen entre as estruturas que diferenciaram pacientes de controles, mas relata que a ampliação de putâmen e globo pálido se associou positivamente à duração da doença; não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
 
   - id: thalamus
@@ -189,12 +195,12 @@ regions:
         claim: O tálamo retransmite e processa sinais sensoriais e motores e participa de atenção e alerta.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,148; P=4,27e-3), junto com o hipocampo (d=-0,232) e ventrículos laterais aumentados; os autores recomendam cautela na interpretação.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: mega-analysis
+        evidence_type: meta-analysis
         scope: structural
         claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12

@@ -101,7 +101,7 @@ Regras:
 3. cada afirmação de função ou doença deve possuir uma referência;
 4. a literatura é contexto, não validação da base sintética;
 5. funções principais não devem ser convertidas em alegações causais;
-6. `evidence_type` reflete o desenho do estudo: use `mega-analysis` para estudos de consórcio com dados individuais agrupados (ENIGMA), mesmo quando o PubMed os indexa como meta-análise;
+6. `evidence_type` segue o termo que o próprio artigo emprega: use `meta-analysis` quando o artigo se descreve como meta-análise, incluindo as análises prospectivas de consórcio do ENIGMA, e reserve `mega-analysis` para estudos de consórcio com dados individuais agrupados que não se autodescrevem como meta-análise;
 7. `accessed` registra o mês em que a fonte foi conferida; `hypothesis_note` registra uma hipótese a testar, nunca um achado.
 
 ## 6. Variáveis derivadas
