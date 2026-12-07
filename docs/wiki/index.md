@@ -1,7 +1,30 @@
 # Wiki do NeuroAtlas Robust
 
 > Catálogo do material de revisão. A fonte da verdade é `knowledge/regions.yaml` e `docs/specs/project_spec.md`; as páginas são derivadas delas.
-> Última atualização: 2026-12-07 | Páginas: 13
+> Última atualização: 2026-12-07 | Páginas: 14
+
+## Por sistema funcional
+
+> O agrupamento segue `functional_systems.region_ids` da base de conhecimento.
+
+**Sistema límbico**
+
+- [Amígdala](entities/amygdala.md)
+- [Hipocampo](entities/hippocampus.md)
+
+**Gânglios da base**
+
+- [Núcleo accumbens](entities/nucleus-accumbens.md)
+- [Núcleo caudado](entities/caudate.md)
+- [Putâmen](entities/putamen.md)
+
+**Sistema talâmico**
+
+- [Tálamo](entities/thalamus.md)
+
+**Estrutura pendente de verificação**
+
+- [Pallidum (mapeamento não resolvido)](entities/pallidum.md)
 
 ## Entidades (regiões)
 
@@ -17,6 +40,7 @@
 
 - [Critério de estabilidade](concepts/criterio-de-estabilidade.md) — Trecho literal da spec §9.3: definições, limiares e consequências.
 - [Mapeamento canônico](concepts/mapeamento-canonico.md) — Vocabulário de mapping_status e a decisão sobre Lpal/Rpal.
+- [Método de auditoria](concepts/metodo-de-auditoria.md) — Partições, baseline, ablação e o relatório em quatro camadas, em trechos literais da spec.
 - [Proteção de dados e entrega](concepts/protecao-de-dados.md) — Regras de entrega e proteção de dados, do harness e da spec.
 - [Sistemas funcionais](concepts/sistemas-funcionais.md) — Os quatro sistemas pré-especificados e a regra de agregação com estatísticas de treino.
 

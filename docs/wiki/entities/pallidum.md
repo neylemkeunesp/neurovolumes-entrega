@@ -9,7 +9,7 @@ sources: [../raw/verified-sources.md]
 
 # unresolved — provável globo pálido, pendente de verificação documental
 
-**Colunas de origem:** `Lpal`, `Rpal` · **Status do mapeamento:** `unresolved` · **Sistema funcional:** [Gânglios da base](../concepts/sistemas-funcionais.md)
+**Colunas de origem:** `Lpal`, `Rpal` · **Status do mapeamento:** `unresolved` · **Sistema funcional:** [Estrutura pendente de verificação](../concepts/sistemas-funcionais.md)
 
 > Este cartão não pode ser tratado como estrutura canônica: o mapeamento está `unresolved`. Ver [Mapeamento canônico](../concepts/mapeamento-canonico.md).
 

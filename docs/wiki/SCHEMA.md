@@ -16,6 +16,7 @@ regenere.
 | `entities/*.md` | `knowledge/regions.yaml` → `regions` |
 | `concepts/sistemas-funcionais.md` | `knowledge/regions.yaml` → `functional_systems` + spec §6.3 |
 | `concepts/criterio-de-estabilidade.md` | `docs/specs/project_spec.md` §9.3 (trecho literal) |
+| `concepts/metodo-de-auditoria.md` | `docs/specs/project_spec.md` §8, §9.1–9.2, §10.3 e §11 (trechos literais) |
 | `concepts/protecao-de-dados.md` | `AGENTS.md` (trecho literal) + spec §3 |
 | `comparisons/literatura-por-condicao.md` | `knowledge/regions.yaml` → `references` |
 | `raw/verified-sources.md` | registro de verificação das fontes |

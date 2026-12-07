@@ -8,3 +8,8 @@
 - Criadas 4 páginas de conceito, 1 de comparação e 1 de fontes
 - Criados `SCHEMA.md`, `index.md` e `log.md`
 - Fontes da verdade: `knowledge/regions.yaml`, `docs/specs/project_spec.md`, `AGENTS.md`
+
+## [2026-12-07] update | Método de auditoria e índice por sistema funcional
+- Criada `concepts/metodo-de-auditoria.md` com trechos literais da spec §8, §9.1–9.2, §10.3 e §11
+- `index.md` ganhou a seção **Por sistema funcional**, agrupada por `functional_systems.region_ids`
+- Regeneradas as 7 páginas de entidade: o sistema funcional agora vem de `functional_systems.region_ids`, e o pallidum aparece como **Estrutura pendente de verificação** em vez de Gânglios da base
