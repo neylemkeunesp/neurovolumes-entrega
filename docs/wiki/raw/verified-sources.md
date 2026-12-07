@@ -13,6 +13,10 @@ Registro do que foi conferido em cada fonte citada por `knowledge/regions.yaml`.
 
 | Fonte | O que é | O que foi conferido |
 |---|---|---|
+| [NBK441838](https://www.ncbi.nlm.nih.gov/books/NBK441838/) | StatPearls, Attention Deficit Hyperactivity Disorder (Magnus, Anilkumar, Shaban; atualizado 08/08/2023) | Lido via web_extract: condição psiquiátrica com desatenção, hiperatividade ou impulsividade inadequadas ao estágio de desenvolvimento; três subtipos no DSM-IV (desatento, hiperativo/impulsivo, combinado). |
+| [NBK558998](https://www.ncbi.nlm.nih.gov/books/NBK558998/) | StatPearls, Bipolar Disorder (Iyer, Jain, Mitra; atualizado 19/09/2026) | Lido via web_extract: transtorno do humor crônico e heterogêneo, com episódios recorrentes de mania, hipomania, depressão e características mistas; diagnóstico exige avaliação longitudinal. |
+| [NBK539864](https://www.ncbi.nlm.nih.gov/books/NBK539864/) | StatPearls, Schizophrenia (Hany, Rizvi; atualizado 23/02/2024) | Lido via web_extract: doença mental grave que afeta cerca de 1% da população mundial; alucinações, delírios, fala e comportamento desorganizados e sintomas negativos; associada a disfunção dopaminérgica e glutamatérgica e a alterações estruturais cerebrais. |
+| [NBK559166](https://www.ncbi.nlm.nih.gov/books/NBK559166/) | StatPearls, Huntington Disease (Ajitkumar, Lui, De Jesus; atualizado 06/04/2025) | Lido via web_extract: transtorno neurodegenerativo hereditário, autossômico dominante, por expansão de repetições CAG no gene *HTT* (4p16.3); neurodegeneração progressiva, particularly affecting the striatum; início típico entre 30 e 50 anos, com coreia, declínio cognitivo e alterações psiquiátricas. |
 | [NBK482171](https://www.ncbi.nlm.nih.gov/books/NBK482171/) | StatPearls, Neuroanatomy, Hippocampus (Fogwe, Reddy, Mesfin; atualizado 20/07/2023) | Lido via web_extract: o hipocampo é "frequently associated with memory consolidation and decision-making"; divide-se em giro denteado, hipocampo propriamente dito e subículo, com subcampos CA1 a CA4. |
 | [NBK537102](https://www.ncbi.nlm.nih.gov/books/NBK537102/) | StatPearls, Neuroanatomy, Amygdala (AbuHasan, Reddy, Siddiqui; atualizado 17/07/2023) | Lido via web_extract: componente do sistema límbico, responsável pelo controle de emoções e comportamento e pela formação de memória; cerca de 13 núcleos em cinco grupos; implicada em depressão, privação de sono e raiva. |
 | [NBK537141](https://www.ncbi.nlm.nih.gov/books/NBK537141/) | StatPearls, Neuroanatomy, Basal Ganglia (Young, Reddy, Sonne; atualizado 2023) | Título e autoria conferidos em busca. A página do Bookshelf bloqueia leitura direta (reCAPTCHA), então o conteúdo funcional não foi lido integralmente. |
@@ -31,6 +35,7 @@ Registro do que foi conferido em cada fonte citada por `knowledge/regions.yaml`.
 - Os tamanhos de efeito das claims de ADHD (PMID 28219628) — título e desenho conferidos, números não.
 - O conteúdo integral dos capítulos do StatPearls: a leitura cobriu introdução e início de *Structure and Function*; as seções intermediárias ficaram de fora.
 - O capítulo de gânglios da base (NBK537141) não pôde ser lido: só título e autoria.
+- Os quatro capítulos de condição foram lidos na seção de atividade educacional e na introdução; as seções clínicas intermediárias ficaram de fora, e nenhuma delas é usada como claim da base.
 
 ## Candidata não citada
 

@@ -1,7 +1,7 @@
 # Wiki do NeuroAtlas Robust
 
 > Catálogo do material de revisão. A fonte da verdade é `knowledge/regions.yaml` e `docs/specs/project_spec.md`; as páginas são derivadas delas.
-> Última atualização: 2026-12-07 | Páginas: 14
+> Última atualização: 2026-12-07 | Páginas: 19
 
 ## Por sistema funcional
 
@@ -25,6 +25,14 @@
 **Estrutura pendente de verificação**
 
 - [Pallidum (mapeamento não resolvido)](entities/pallidum.md)
+
+## Condições
+
+- [ADHD (transtorno do déficit de atenção e hiperatividade)](conditions/adhd.md) — O que é, o que a base registra e o que não foi conferido.
+- [Esquizofrenia (entidade da literatura)](conditions/esquizofrenia.md) — Entidade da literatura, com a ressalva de não equivalência com NA_Psychosis.
+- [Doença de Huntington](conditions/huntington.md) — Descrição e a única referência que sustenta a condição no caudado.
+- [Rótulos do conjunto de dados](conditions/rotulos-do-conjunto.md) — Os cinco rótulos preservados literalmente e as regras que os protegem.
+- [Transtorno bipolar](conditions/transtorno-bipolar.md) — Descrição, claims verificadas e o que a literatura não mostra.
 
 ## Entidades (regiões)
 

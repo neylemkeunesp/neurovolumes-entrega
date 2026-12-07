@@ -3,8 +3,8 @@
 ## Domínio
 
 Revisão neuroanatômica e método de auditoria do projeto **NeuroAtlas Robust**: as sete
-regiões subcorticais, os sistemas funcionais, o que a literatura registra por condição, e as
-regras de especificação e proteção de dados que restringem a interpretação.
+regiões subcorticais, os sistemas funcionais, as condições da literatura com o que cada uma
+registra, e as regras de especificação e proteção de dados que restringem a interpretação.
 
 ## Fonte da verdade
 
@@ -14,6 +14,7 @@ regenere.
 | Página | Fonte |
 |---|---|
 | `entities/*.md` | `knowledge/regions.yaml` → `regions` |
+| `conditions/*.md` | capítulos de revisão verificados + `related_conditions` do `regions.yaml` |
 | `concepts/sistemas-funcionais.md` | `knowledge/regions.yaml` → `functional_systems` + spec §6.3 |
 | `concepts/criterio-de-estabilidade.md` | `docs/specs/project_spec.md` §9.3 (trecho literal) |
 | `concepts/metodo-de-auditoria.md` | `docs/specs/project_spec.md` §8, §9.1–9.2, §10.3 e §11 (trechos literais) |
@@ -29,6 +30,7 @@ docs/wiki/
 ├── index.md       # catálogo por tipo
 ├── log.md         # registro cronológico, somente acréscimo
 ├── entities/      # uma página por região
+├── conditions/    # uma página por condição da literatura + rótulos do conjunto
 ├── concepts/      # sistemas, método, mapeamento, proteção de dados
 ├── comparisons/   # literatura por condição
 └── raw/           # fontes verificadas (imutável: só leitura)
@@ -66,14 +68,15 @@ Toda tag usada precisa estar nesta lista; tag nova entra aqui antes de ser usada
 
 - **Anatomia:** `regiao`, `sistema-funcional`
 - **Mapeamento:** `mapeamento`, `mapeamento-nao-resolvido`
+- **Condições:** `condicao`, `rotulo-do-conjunto`
 - **Método:** `metodo`, `auditoria`, `estabilidade`
 - **Literatura:** `literatura`, `meta-analise`
 - **Dados e entrega:** `protecao-de-dados`, `entrega`
 
 ## Limiares de página
 
-- **Criar página** quando a entidade é uma região da base de conhecimento ou um conceito
-  que a spec define explicitamente.
+- **Criar página** quando a entidade é uma região da base de conhecimento, uma condição citada
+  em `related_conditions`, ou um conceito que a spec define explicitamente.
 - **Não criar página** para menção passageira, estrutura não verificada ou assunto fora do
   domínio.
 - **Dividir** páginas acima de ~200 linhas.
@@ -87,3 +90,5 @@ Toda tag usada precisa estar nesta lista; tag nova entra aqui antes de ser usada
    fato por repetição.
 4. Toda alteração de fonte ou de spec exige regenerar as páginas derivadas e acrescentar
    entrada no `log.md`.
+5. Descrição clínica só entra com fonte; o projeto não define nem reinterpreta os rótulos do
+   conjunto de dados como entidades clínicas.

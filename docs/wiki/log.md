@@ -18,3 +18,9 @@
 - Adicionadas ao `regions.yaml` as fontes funcionais específicas de hipocampo (NBK482171), amígdala (NBK537102) e caudado (NBK557407), com claims conferidas no texto dos capítulos
 - Regeneradas as 7 páginas de entidade e `raw/verified-sources.md`
 - Registrado que a frase do capítulo do caudado sobre Parkinson, TOC e esquizofrenia não foi incorporada às condições do cartão
+
+## [2026-12-07] create | Páginas de condição
+- Criadas `conditions/adhd.md`, `transtorno-bipolar.md`, `esquizofrenia.md` e `huntington.md`, com descrições sourced de capítulos do StatPearls lidos via web_extract
+- Criada `conditions/rotulos-do-conjunto.md`, que registra os cinco rótulos preservados literalmente e proíbe a equivalência entre `NA_Psychosis` e esquizofrenia
+- `raw/verified-sources.md` recebeu as quatro fontes e a nota de escopo da leitura
+- `SCHEMA.md` atualizado: diretório `conditions/`, linha de fonte e tags `condicao` e `rotulo-do-conjunto`
