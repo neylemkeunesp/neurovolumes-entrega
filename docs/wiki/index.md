@@ -1,7 +1,7 @@
 # Wiki do NeuroAtlas Robust
 
 > Catálogo do material de revisão. A fonte da verdade é `knowledge/regions.yaml` e `docs/specs/project_spec.md`; as páginas são derivadas delas.
-> Última atualização: 2026-12-07 | Páginas: 19
+> Última atualização: 2026-12-07 | Páginas: 20
 
 ## Por sistema funcional
 
@@ -51,6 +51,8 @@
 - [Método de auditoria](concepts/metodo-de-auditoria.md) — Partições, baseline, ablação e o relatório em quatro camadas, em trechos literais da spec.
 - [Proteção de dados e entrega](concepts/protecao-de-dados.md) — Regras de entrega e proteção de dados, do harness e da spec.
 - [Sistemas funcionais](concepts/sistemas-funcionais.md) — Os quatro sistemas pré-especificados e a regra de agregação com estatísticas de treino.
+
+- [Limites de medição](concepts/limites-de-medicao.md) — confiabilidade da segmentação automática: ICC por estrutura, viés entre plataformas e versões do FreeSurfer.
 
 ## Comparações
 
