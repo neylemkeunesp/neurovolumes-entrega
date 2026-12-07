@@ -29,7 +29,7 @@ regions:
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume de accumbens menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o accumbens foi menor que em controles (d=-0,25); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
 
   - id: amygdala
@@ -64,7 +64,7 @@ regions:
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume amigdalino menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), a amígdala foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
 
   - id: caudate
@@ -128,7 +128,7 @@ regions:
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume hipocampal menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,46); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
 
   - id: pallidum
@@ -138,8 +138,14 @@ regions:
     functional_system: basal_ganglia
     primary_functions: []
     related_conditions: []
-    references: []
+    references:
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: mega-analysis
+        scope: structural
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o globo pálido foi maior que em controles (d=0,21), direção oposta às demais regiões; vale apenas se o mapeamento de Lpal/Rpal for confirmado.
+        accessed: 2026-12
     caveat: Não expandir o rótulo para uma estrutura canônica sem verificar a proveniência da coluna na base de origem.
+    hypothesis_note: Se Lpal/Rpal corresponderem ao globo pálido, espera-se aumento de volume na esquizofrenia (d=0,21) e associação positiva com a duração da doença — hipótese a testar, não achado.
 
   - id: putamen
     source_columns: [Lput, Rput]
@@ -190,7 +196,7 @@ regions:
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume talâmico menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.
         accessed: 2026-12
 
 functional_systems:
