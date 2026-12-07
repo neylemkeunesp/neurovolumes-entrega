@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 project: NeuroAtlas Robust
 scope: literature-informed domain metadata; not clinical validation
 
@@ -20,14 +20,17 @@ regions:
         evidence_type: review
         scope: functional
         claim: O estriado ventral, que inclui o núcleo accumbens, participa de funções límbicas de recompensa e aversão.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em ADHD, uma meta-análise encontrou volume de accumbens menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume de accumbens menor que em controles, com efeito pequeno.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma meta-análise encontrou volume de accumbens menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume de accumbens menor que em controles; não usar como equivalência para NA_Psychosis.
+        accessed: 2026-12
 
   - id: amygdala
     source_columns: [Lamyg, Ramyg]
@@ -36,7 +39,7 @@ regions:
     functional_system: limbic
     primary_functions:
       - Processamento emocional e saliência
-      - Processamento de medo e respostas emocionales
+      - Processamento de medo e respostas emocionais
       - Aprendizagem e memória emocional
     related_conditions:
       - ADHD
@@ -47,18 +50,22 @@ regions:
         evidence_type: review
         scope: functional
         claim: A amígdala participa de respostas emocionais, medo, ansiedade, agressividade, memória e tomada de decisão.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em ADHD, uma meta-análise encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
         evidence_type: meta-analysis
         scope: structural
         claim: Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma meta-análise encontrou volume amigdalino menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume amigdalino menor que em controles; não usar como equivalência para NA_Psychosis.
+        accessed: 2026-12
 
   - id: caudate
     source_columns: [Lcaud, Rcaud]
@@ -77,10 +84,12 @@ regions:
         evidence_type: review
         scope: functional
         claim: O caudado integra os circuitos corticoestriatais e participa de controle motor e funções executivas.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em ADHD, uma meta-análise encontrou volume caudado menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno.
+        accessed: 2026-12
 
   - id: hippocampus
     source_columns: [Lhippo, Rhippo]
@@ -100,18 +109,22 @@ regions:
         evidence_type: review
         scope: functional
         claim: O hipocampo é importante para a consolidação de memória e para memória espacial.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em ADHD, uma meta-análise encontrou volume hipocampal menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
         evidence_type: meta-analysis
         scope: structural
         claim: Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma meta-análise encontrou volume hipocampal menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume hipocampal menor que em controles; não usar como equivalência para NA_Psychosis.
+        accessed: 2026-12
 
   - id: pallidum
     source_columns: [Lpal, Rpal]
@@ -139,10 +152,12 @@ regions:
         evidence_type: review
         scope: functional
         claim: O putâmen participa de aprendizagem, controle motor, fala, recompensa, cognição e dependência.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em ADHD, uma meta-análise encontrou volume putaminal menor que em controles, com efeito pequeno.
+        claim: Em ADHD, uma mega-análise (ENIGMA) encontrou volume putaminal menor que em controles, com efeito pequeno.
+        accessed: 2026-12
 
   - id: thalamus
     source_columns: [Lthal, Rthal]
@@ -151,7 +166,7 @@ regions:
     functional_system: thalamic
     primary_functions:
       - Relé e processamento de informações sensoriais e motoras
-      - Regulation de atenção, alerta e consciência
+      - Regulação de atenção, alerta e consciência
       - Mediação de redes corticais e subcorticais
     related_conditions:
       - Bipolar disorder
@@ -161,28 +176,31 @@ regions:
         evidence_type: review
         scope: functional
         claim: O tálamo retransmite e processa sinais sensoriais e motores e participa de atenção e alerta.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em transtorno bipolar, um estudo ENIGMA encontrou volumes menores de hipocampo e tálamo em pacientes que em controles.
+        claim: Em transtorno bipolar, uma mega-análise (ENIGMA) encontrou volumes menores de hipocampo e tálamo em pacientes que em controles.
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
-        evidence_type: meta-analysis
+        evidence_type: mega-analysis
         scope: structural
-        claim: Em esquizofrenia, uma meta-análise encontrou volume talâmico menor que em controles; não usar como equivalência para NA_Psychosis.
+        claim: Em esquizofrenia, uma mega-análise (ENIGMA) encontrou volume talâmico menor que em controles; não usar como equivalência para NA_Psychosis.
+        accessed: 2026-12
 
 functional_systems:
   - id: limbic
     canonical_name: Sistema límbico
     region_ids: [amygdala, hippocampus]
-    aggregation: mean of within-subject z-scored regional volumes
+    aggregation: mean of regional z-scores computed with training-set mean and sd (spec §6.3)
   - id: basal_ganglia
     canonical_name: Gânglios da base
     region_ids: [nucleus_accumbens, caudate, putamen]
-    aggregation: mean of within-subject z-scored regional volumes
+    aggregation: mean of regional z-scores computed with training-set mean and sd (spec §6.3)
   - id: thalamic
     canonical_name: Sistema talâmico
     region_ids: [thalamus]
-    aggregation: mean of within-subject z-scored regional volumes
+    aggregation: mean of regional z-scores computed with training-set mean and sd (spec §6.3)
   - id: unresolved
     canonical_name: Estrutura pendente de verificação
     region_ids: [pallidum]

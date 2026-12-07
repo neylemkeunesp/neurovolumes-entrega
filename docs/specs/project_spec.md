@@ -12,7 +12,7 @@ Quais sinais entre volumes bilaterais de regiões subcorticais permanecem estáv
 
 ### 2.2 Perguntas secundárias
 
-1. Uma região permanece útil quando removida do conjunto de preditores?
+1. O sinal permanece acima do baseline quando uma região é removida do conjunto de preditores (leave-one-region-out)?
 2. A assimetria relativa acrescenta informação estável além dos volumes bilaterais?
 3. A estabilidade da seleção depende da profundidade ou do modelo?
 4. O desempenho supera de modo reproduzível o classificador majoritário?
@@ -64,39 +64,45 @@ Os 14 volumes regionais: `Laccumb`, `Lamyg`, `Lcaud`, `Lhippo`, `Lpal`, `Lput`, 
 
 ### 4.4 Dados sintéticos
 
-- IDs únicos com prefixo `SYN-`;
+- IDs únicos com prefixo `SYN-` e opacos: o identificador não pode codificar classe, ordem de geração ou qualquer informação do alvo;
 - 300 participantes por padrão, 60 por classe;
 - valores, frequências, relações e efeitos plantados inventados para teste de software;
 - o gerador não lerá a base real nem estimará distribuições de pacientes;
-- valores ausentes serão introduzidos de forma controlada e documentada;
+- valores ausentes introduzidos de forma controlada: por padrão 5% das células das 14 colunas de volume e 3% das células demográficas, por mecanismo MCAR (ausência independente do valor e da classe), com os parâmetros `--missing-vol` e `--missing-demo` (`0` desliga);
+- a base de referência versionada (`data/synthetic_demo.csv`) foi gerada com `--missing-vol 0 --missing-demo 0` e não contém ausentes;
 - o cenário será explicitado em todos os manifestos e relatórios.
 
 ## 5. Base de conhecimento neuroanatômico
 
-Uma base YAML versionada registrará, para cada região:
+Uma base YAML versionada (`knowledge/regions.yaml`), com as chaves de topo `schema_version`, `project`, `scope`, `regions`, `functional_systems` e `literature_policy`, registrará para cada região:
 
 ```yaml
 - id: region_id
   source_columns: [LeftColumn, RightColumn]
   canonical_name: verified name or unresolved
   mapping_status: verified | provisional | unresolved
-  functional_system: limbic | basal_ganglia | thalamic | other
+  functional_system: limbic | basal_ganglia | thalamic | unresolved | other
   primary_functions: []
   related_conditions: []
   references:
     - url: https://...
-      evidence_type: review | meta-analysis
+      evidence_type: review | meta-analysis | mega-analysis | primary
       scope: structural | functional
       claim: ""
+      accessed: AAAA-MM
+  caveat: ""           # opcional
+  hypothesis_note: ""  # opcional
 ```
 
 Regras:
 
 1. `source_columns` e `canonical_name` são campos distintos;
-2. `Lpal`/`Rpal` permanecem provisionais até verificação documental;
+2. `provisional` é reservado a regiões com nome canônico registrado e ainda não confirmado na fonte; `Lpal`/`Rpal` permanecem `unresolved` até verificação documental;
 3. cada afirmação de função ou doença deve possuir uma referência;
 4. a literatura é contexto, não validação da base sintética;
-5. funções principais não devem ser convertidas em alegações causais.
+5. funções principais não devem ser convertidas em alegações causais;
+6. `evidence_type` reflete o desenho do estudo: use `mega-analysis` para estudos de consórcio com dados individuais agrupados (ENIGMA), mesmo quando o PubMed os indexa como meta-análise;
+7. `accessed` registra o mês em que a fonte foi conferida; `hypothesis_note` registra uma hipótese a testar, nunca um achado.
 
 ## 6. Variáveis derivadas
 
@@ -108,7 +114,7 @@ Para cada volume regional `V`:
 
 `V_norm = V / ICV * 1000`.
 
-A normalização será testada como alternativa ao modelo com volumes brutos, não assumida como superior.
+A normalização será testada como alternativa ao modelo com volumes brutos, não assumida como superior. O modelo principal usa os 14 volumes brutos (§4.3); a configuração normalizada é secundária, identificada como `config=icv_norm` nas saídas, e não entra nos limiares de §9.3.
 
 ### 6.2 Assimetria relativa
 
@@ -120,11 +126,13 @@ A assimetria usa a média como denominador para evitar a instabilidade de razõe
 
 ### 6.3 Resumo por sistema funcional
 
-Os constituintes de cada sistema serão padronizados antes da média. Os sistemas serão pré-especificados na base de conhecimento. Nenhum agrupamento será criado retroativamente a partir dos resultados do modelo.
+Cada volume regional é padronizado com a média e o desvio-padrão calculados apenas no conjunto de treino da repetição (`z = (V − média_treino) / desvio_treino`), e o resumo do sistema é a média dos z-scores das regiões que o compõem. Sistemas com uma única região são idênticos à região e não acrescentam informação. Os sistemas serão pré-especificados na base de conhecimento; nenhum agrupamento será criado retroativamente a partir dos resultados do modelo. Regiões com `mapping_status: unresolved` ficam fora de qualquer resumo de sistema.
 
 ### 6.4 Correlação bilateral
 
 A correlação de Pearson entre `L` e `R` será um indicador de consistência hemisférica, não uma variável preditora no modelo principal.
+
+As variáveis derivadas de §6.1–6.4 entram apenas em análises de sensibilidade, sempre identificadas por `config` nas saídas; o modelo principal e os limiares de §9.3 usam exclusivamente os 14 volumes brutos.
 
 ## 7. Cenários sintéticos
 
@@ -147,6 +155,8 @@ O manifesto deverá conter o nome do cenário, seed, parâmetros plantados e a d
 - partição estratificada;
 - número de repetições: 30 por padrão;
 - em cada repetição: 60% treino, 20% validação e 20% teste;
+- cada repetição `r` (0 a 29) usa `seed_r = seed_base + r` para a partição e para o modelo; `seed_base` é o valor de `--seed`;
+- o manifesto registra `seed_base`, `repetitions` e a lista de `seeds`;
 - participantes não podem aparecer em mais de uma partição dentro de uma repetição;
 - imputação, normalização, padronização e seleção de hiperparâmetros serão ajustados somente no treino durante a seleção;
 - hiperparâmetros serão escolhidos na validação;
@@ -165,18 +175,26 @@ O manifesto deverá conter o nome do cenário, seed, parâmetros plantados e a d
 
 ### 9.3 Critério de estabilidade
 
-Uma variável `v` terá frequência de seleção:
+Definições pré-especificadas, fixadas antes de observar resultados:
 
-`selection_frequency(v) = selected_in_repetitions / total_repetitions`.
+- **Selecionada:** a variável `v` conta como selecionada na repetição `r` quando aparece como nó de divisão na árvore final da repetição `r`, isto é, a árvore reajustada em treino+validação com a profundidade escolhida na validação. A árvore usada para escolher a profundidade não conta.
+- **Frequência de seleção:** `selection_frequency(v) = selected_in_repetitions / total_repetitions`, com `total_repetitions = 30`.
+- **Vitória sobre o baseline:** `Δ_r = macro_F1(modelo) − macro_F1(baseline) ≥ 0,02` na repetição `r`.
+- **Limiares:** `selection_frequency ≥ 0,60`; `Δ_r ≥ 0,02` em ao menos 80% das repetições; ablação leave-one-region-out com `Δ_r ≥ 0,02` em ao menos 80% das repetições para toda região removida.
 
-Uma região será marcada como estável somente quando:
+Uma região será marcada como estável somente quando, simultaneamente:
 
-1. `selection_frequency` cumprir limiar pré-especificado de 0,60;
-2. o modelo superar o baseline em critério pré-especificado em ao menos 80% das repetições;
-3. a região permanecer útil sob leave-one-region-out;
-4. a hipótese anatômica associada estiver registrada na base de conhecimento.
+1. `selection_frequency ≥ 0,60` para as suas duas colunas (L e R); se apenas uma atingir o limiar, a região é registrada como parcialmente estável;
+2. o modelo vencer o baseline em ao menos 80% das repetições;
+3. o sinal não depender de uma única região: a ablação leave-one-region-out de qualquer região mantiver `Δ_r ≥ 0,02` em ao menos 80% das repetições;
+4. a hipótese anatômica associada estiver registrada na base de conhecimento com `mapping_status` diferente de `unresolved`.
 
-Importância de variável é dependente do modelo e não representa causalidade.
+Consequências explícitas:
+
+- `Lpal`/`Rpal` ficam fora de qualquer claim de estabilidade enquanto `mapping_status: unresolved`; aparecem nos relatórios apenas como colunas não resolvidas;
+- o efeito de ablação por região (`macro_F1 sem a região − macro_F1 completo`) é estatística descritiva, sem limiar de corte;
+- as configurações secundárias (§6) são reportadas com `config=<nome>` e não entram nos limiares acima;
+- importância de variável é dependente do modelo e não representa causalidade.
 
 ## 10. Métricas e saídas
 
@@ -195,7 +213,7 @@ Importância de variável é dependente do modelo e não representa causalidade.
 - primeiro e terceiro quartis;
 - mínimo e máximo;
 - desvio padrão;
-- distribuição de frequências de seleção e ranks.
+- distribuição de frequências de seleção e de ranks de importância (rank por redução de impureza dentro de cada repetição; reporta-se a variabilidade dos ranks, não o rank médio).
 
 ### 10.3 Ablação
 
@@ -214,7 +232,9 @@ O pipeline produzirá:
 - `confusion_matrix.csv`;
 - `manifest.yaml`.
 
-O `manifest.yaml` será JSON compatível com YAML 1.2 e conterá checksum da entrada, seed, cenário, esquema, classes, partições, parâmetros, versões e timestamp.
+`stability.csv` e `ablation.csv` terão uma coluna `config` identificando a configuração (`raw` para o modelo principal).
+
+O `manifest.yaml` será JSON compatível com YAML 1.2 e conterá `spec_version`, `scenario`, `planted_effects`, `data_kind`, `seed_base`, `repetitions`, `seeds`, `thresholds` (0,60; 0,80; 0,02), `schema`, `diagnostic_categories`, `partitions`, `parameters`, `input_sha256` (SHA-256 do arquivo de entrada), `python`, `versions` e `timestamp`.
 
 ## 11. Relatório
 
@@ -225,7 +245,7 @@ O relatório deve separar visual e textualmente:
 3. **Contexto da literatura:** anatomia, função e achados publicados;
 4. **Conclusão permitida:** interpretação limitada ao cenário sintético.
 
-Também deve incluir cartões neuroanatômicos com nome canônico ou status provisório, sistema funcional, funções, condições relacionadas e referências.
+Também deve incluir cartões neuroanatômicos com nome canônico ou `mapping_status` explícito, sistema funcional, funções, condições relacionadas e referências.
 
 ## 12. Casos de erro
 
@@ -245,6 +265,8 @@ O pipeline deve falhar com mensagem clara e código de saída não zero para:
 - cenário desconhecido;
 - tentativa de modo real na demonstração.
 
+O `run` recusa diretório de saída existente e o `generate` recusa arquivo existente; para reexecutar, use um caminho novo (sufixo de timestamp) ou `--force`, que remove o destino indicado.
+
 ## 13. IA como ferramenta e componente
 
 ### Ferramenta
@@ -257,13 +279,15 @@ O componente de IA será a árvore de decisão local usada na auditoria. Não ha
 
 ## 14. Reprodução e verificação
 
-Comandos mínimos:
+Comandos mínimos (alvo da implementação):
 
 ```bash
 python -m pytest -q
-python neurovolumes.py generate --scenario null --output data/null.csv --seed 42
-python neurovolumes.py run --input data/null.csv --scenario null --output outputs/null-run
+python neurovolumes.py generate --scenario null --output data/null.csv --seed 42 --missing-vol 0.05 --missing-demo 0.03
+python neurovolumes.py run --input data/null.csv --scenario null --output outputs/null-run-$(date +%Y%m%d-%H%M%S)
 ```
+
+A CLI atual ainda não aceita `--scenario`, `--missing-vol`, `--missing-demo` nem `--force`; até que implemente, os comandos acima descrevem o alvo, e cada execução deve usar caminhos de saída novos.
 
 Os testes cobrirão, no mínimo:
 
@@ -290,6 +314,6 @@ Os testes cobrirão, no mínimo:
 5. Nenhum arquivo de participante real é adicionado ao pacote ou a novos commits.
 6. O texto nunca apresenta efeito plantado, importância de variável ou desempenho sintético como biomarcador, causalidade ou validade clínica.
 7. `NA_Psychosis` permanece literal.
-8. O mapeamento canônico de abreviações não verificadas permanece marcado como provisório.
+8. O mapeamento canônico de abreviações não verificadas permanece marcado como `provisional` ou `unresolved`, e `Lpal`/`Rpal` permanecem `unresolved`.
 9. O artefato funciona como demonstração de desenvolvimento científico assistido por IA.
 10. O pitch de 4 a 8 minutos explica problema, spec, harness, IA, testes, reprodutibilidade e ética.
