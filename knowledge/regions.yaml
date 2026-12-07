@@ -120,6 +120,11 @@ regions:
         scope: structural
         claim: Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles.
         accessed: 2026-12
+      - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
+        evidence_type: mega-analysis
+        scope: structural
+        claim: Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,232; P=3,50e-7).
+        accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
         scope: structural
@@ -180,7 +185,7 @@ regions:
       - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
         evidence_type: mega-analysis
         scope: structural
-        claim: Em transtorno bipolar, uma mega-análise (ENIGMA) encontrou volumes menores de hipocampo e tálamo em pacientes que em controles.
+        claim: Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,148; P=4,27e-3), junto com o hipocampo (d=-0,232) e ventrículos laterais aumentados; os autores recomendam cautela na interpretação.
         accessed: 2026-12
       - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
         evidence_type: mega-analysis
