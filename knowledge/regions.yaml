@@ -90,6 +90,11 @@ regions:
         scope: structural
         claim: Em ADHD, uma meta-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno.
         accessed: 2026-12
+      - url: https://pubmed.ncbi.nlm.nih.gov/38953592/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em Huntington (28 estudos de VBM; 1811 portadoras da mutação, 1150 pré-sintomáticas e 560 sintomáticas, e 969 controles), houve redução de substância cinzenta no caudado bilateral já nos pré-sintomáticos, e a atrofia do caudado apareceu associada a idade, ao comprimento médio das repetições CAG e à carga da doença.
+        accessed: 2026-12
 
   - id: hippocampus
     source_columns: [Lhippo, Rhippo]
