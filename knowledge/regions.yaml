@@ -46,6 +46,11 @@ regions:
       - Bipolar disorder
       - Psychotic disorders
     references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK537102/
+        evidence_type: review
+        scope: functional
+        claim: A amígdala integra o sistema límbico, responsável pelo controle de emoções e comportamento e pela formação de memória; compreende cerca de 13 núcleos agrupados em cinco grupos (basolateral, corticais, central, outros amígdaloides e amígdala estendida).
+        accessed: 2026-12
       - url: https://www.ncbi.nlm.nih.gov/books/NBK538491/
         evidence_type: review
         scope: functional
@@ -80,6 +85,11 @@ regions:
       - ADHD
       - Huntington disease
     references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK557407/
+        evidence_type: review
+        scope: functional
+        claim: O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo.
+        accessed: 2026-12
       - url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
         evidence_type: review
         scope: functional
@@ -110,6 +120,11 @@ regions:
       - Bipolar disorder
       - Psychotic disorders
     references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK482171/
+        evidence_type: review
+        scope: functional
+        claim: O hipocampo é frequentemente associado à consolidação de memória e à tomada de decisão; compreende giro denteado, hipocampo propriamente dito e subículo, com os subcampos CA1 a CA4.
+        accessed: 2026-12
       - url: https://www.ncbi.nlm.nih.gov/books/NBK538491/
         evidence_type: review
         scope: functional

@@ -27,6 +27,7 @@ sources: [../raw/verified-sources.md]
 
 | Fonte | Tipo | Escopo | Claim | Conferido |
 |---|---|---|---|---|
+| [NBK537102](https://www.ncbi.nlm.nih.gov/books/NBK537102/) | review | functional | A amígdala integra o sistema límbico, responsável pelo controle de emoções e comportamento e pela formação de memória; compreende cerca de 13 núcleos agrupados em cinco grupos (basolateral, corticais, central, outros amígdaloides e amígdala estendida). | 2026-12 |
 | [NBK538491](https://www.ncbi.nlm.nih.gov/books/NBK538491/) | review | functional | A amígdala participa de respostas emocionais, medo, ansiedade, agressividade, memória e tomada de decisão. | 2026-12 |
 | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | meta-analysis | structural | Em ADHD, uma meta-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno. | 2026-12 |
 | [34038834](https://pubmed.ncbi.nlm.nih.gov/34038834/) | meta-analysis | structural | Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles. | 2026-12 |

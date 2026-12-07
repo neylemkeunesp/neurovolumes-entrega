@@ -27,6 +27,7 @@ sources: [../raw/verified-sources.md]
 
 | Fonte | Tipo | Escopo | Claim | Conferido |
 |---|---|---|---|---|
+| [NBK482171](https://www.ncbi.nlm.nih.gov/books/NBK482171/) | review | functional | O hipocampo é frequentemente associado à consolidação de memória e à tomada de decisão; compreende giro denteado, hipocampo propriamente dito e subículo, com os subcampos CA1 a CA4. | 2026-12 |
 | [NBK538491](https://www.ncbi.nlm.nih.gov/books/NBK538491/) | review | functional | O hipocampo é importante para a consolidação de memória e para memória espacial. | 2026-12 |
 | [28219628](https://pubmed.ncbi.nlm.nih.gov/28219628/) | meta-analysis | structural | Em ADHD, uma meta-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno. | 2026-12 |
 | [34038834](https://pubmed.ncbi.nlm.nih.gov/34038834/) | meta-analysis | structural | Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles. | 2026-12 |

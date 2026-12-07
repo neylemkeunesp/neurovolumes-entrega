@@ -13,3 +13,8 @@
 - Criada `concepts/metodo-de-auditoria.md` com trechos literais da spec §8, §9.1–9.2, §10.3 e §11
 - `index.md` ganhou a seção **Por sistema funcional**, agrupada por `functional_systems.region_ids`
 - Regeneradas as 7 páginas de entidade: o sistema funcional agora vem de `functional_systems.region_ids`, e o pallidum aparece como **Estrutura pendente de verificação** em vez de Gânglios da base
+
+## [2026-12-07] update | Fontes específicas por região
+- Adicionadas ao `regions.yaml` as fontes funcionais específicas de hipocampo (NBK482171), amígdala (NBK537102) e caudado (NBK557407), com claims conferidas no texto dos capítulos
+- Regeneradas as 7 páginas de entidade e `raw/verified-sources.md`
+- Registrado que a frase do capítulo do caudado sobre Parkinson, TOC e esquizofrenia não foi incorporada às condições do cartão
