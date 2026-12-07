@@ -1,0 +1,172 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroVolumes - relatório</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;color:#183247}
+h1,h2{line-height:1.2}.notice{padding:18px;background:#fff3cd;border-left:5px solid #ad7300}
+table{border-collapse:collapse;width:100%;margin:20px 0}td,th{padding:9px;text-align:left;border-bottom:1px solid #ccd9df}
+th{background:#edf4f7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f7;padding:18px;font-size:13px}
+@media print{body{margin:12px;font-size:12px}table,pre{break-inside:avoid}}</style>
+<h1>NeuroVolumes</h1><p>Classificação exploratória de diagnósticos com volumes cerebrais.</p>
+<p class="notice">DADOS SINTÉTICOS: resultados demonstrativos, sem validade clínica.</p>
+<h2>Avaliação no teste reservado</h2><p>Macro-F1 pondera igualmente as classes. Acurácia balanceada é a média do recall por classe.</p>
+<table><tr><th>Modelo</th><th>Macro-F1</th><th>Acurácia balanceada</th><th>Acurácia</th></tr><tr><td>Árvore</td><td>0.479</td><td>0.483</td><td>0.483</td></tr><tr><td>Baseline</td><td>0.067</td><td>0.200</td><td>0.200</td></tr></table>
+<h2>Matriz de confusão da árvore</h2><p>Linhas: classe observada. Colunas: classe predita.</p>
+<table><tr><th>Observada / Predita</th><th>ADHD_Pure</th><th>BD</th><th>Control</th><th>NA_Psychosis</th><th>Psychotic_Depression</th></tr><tr><th>ADHD_Pure</th><td>8</td><td>3</td><td>0</td><td>1</td><td>0</td></tr><tr><th>BD</th><td>2</td><td>5</td><td>4</td><td>1</td><td>0</td></tr><tr><th>Control</th><td>2</td><td>5</td><td>3</td><td>2</td><td>0</td></tr><tr><th>NA_Psychosis</th><td>0</td><td>3</td><td>1</td><td>4</td><td>4</td></tr><tr><th>Psychotic_Depression</th><td>0</td><td>0</td><td>1</td><td>2</td><td>9</td></tr></table>
+<h2>Importância das variáveis</h2><p>Importância por redução de impureza no modelo ajustado; não representa causalidade ou biomarcador.</p>
+<table><tr><th>Variável</th><th>Importância</th></tr><tr><td>Laccumb</td><td>0.438</td></tr><tr><td>Raccumb</td><td>0.208</td></tr><tr><td>Rthal</td><td>0.063</td></tr><tr><td>Lamyg</td><td>0.053</td></tr><tr><td>Lhippo</td><td>0.050</td></tr><tr><td>Lput</td><td>0.048</td></tr><tr><td>Rput</td><td>0.037</td></tr><tr><td>Rcaud</td><td>0.035</td></tr><tr><td>Rpal</td><td>0.035</td></tr><tr><td>Lthal</td><td>0.025</td></tr><tr><td>Ramyg</td><td>0.009</td></tr><tr><td>Lcaud</td><td>0.000</td></tr><tr><td>Lpal</td><td>0.000</td></tr><tr><td>Rhippo</td><td>0.000</td></tr></table>
+<h2>Configuração e partições</h2><p>A seleção usou treino e validação. O modelo final foi reajustado em treino+validação. O teste foi reservado.</p><pre>{
+  &quot;partitions&quot;: {
+    &quot;train&quot;: {
+      &quot;n&quot;: 180,
+      &quot;classes&quot;: {
+        &quot;ADHD_Pure&quot;: 36,
+        &quot;BD&quot;: 36,
+        &quot;Control&quot;: 36,
+        &quot;Psychotic_Depression&quot;: 36,
+        &quot;NA_Psychosis&quot;: 36
+      }
+    },
+    &quot;validation&quot;: {
+      &quot;n&quot;: 60,
+      &quot;classes&quot;: {
+        &quot;BD&quot;: 12,
+        &quot;Psychotic_Depression&quot;: 12,
+        &quot;NA_Psychosis&quot;: 12,
+        &quot;Control&quot;: 12,
+        &quot;ADHD_Pure&quot;: 12
+      }
+    },
+    &quot;test&quot;: {
+      &quot;n&quot;: 60,
+      &quot;classes&quot;: {
+        &quot;BD&quot;: 12,
+        &quot;NA_Psychosis&quot;: 12,
+        &quot;Psychotic_Depression&quot;: 12,
+        &quot;Control&quot;: 12,
+        &quot;ADHD_Pure&quot;: 12
+      }
+    }
+  },
+  &quot;selection&quot;: [
+    {
+      &quot;max_depth&quot;: 2,
+      &quot;validation_macro_f1&quot;: 0.3477674037674038
+    },
+    {
+      &quot;max_depth&quot;: 3,
+      &quot;validation_macro_f1&quot;: 0.4597231968810916
+    },
+    {
+      &quot;max_depth&quot;: 5,
+      &quot;validation_macro_f1&quot;: 0.5436285313564416
+    }
+  ],
+  &quot;selected_max_depth&quot;: 5,
+  &quot;final_fit_n&quot;: 240,
+  &quot;missing_values&quot;: {
+    &quot;Laccumb&quot;: 0,
+    &quot;Lamyg&quot;: 0,
+    &quot;Lcaud&quot;: 0,
+    &quot;Lhippo&quot;: 0,
+    &quot;Lpal&quot;: 0,
+    &quot;Lput&quot;: 0,
+    &quot;Lthal&quot;: 0,
+    &quot;Ramyg&quot;: 0,
+    &quot;Raccumb&quot;: 0,
+    &quot;Rcaud&quot;: 0,
+    &quot;Rhippo&quot;: 0,
+    &quot;Rpal&quot;: 0,
+    &quot;Rput&quot;: 0,
+    &quot;Rthal&quot;: 0
+  }
+}</pre>
+<h2>Limitações</h2><p>Uma divisão amostral, sem intervalo de confiança ou validação externa. Idade, sexo, volume intracraniano, centro e equipamento não são controlados neste protótipo. Não utilizar para decisões clínicas individuais. As categorias não são reinterpretadas automaticamente.</p>
+<h2>Manifesto</h2><pre>{
+  &quot;project&quot;: &quot;NeuroVolumes&quot;,
+  &quot;data_kind&quot;: &quot;synthetic&quot;,
+  &quot;seed&quot;: 42,
+  &quot;schema&quot;: [
+    &quot;ID_ESNA&quot;,
+    &quot;ICV&quot;,
+    &quot;Laccumb&quot;,
+    &quot;Lamyg&quot;,
+    &quot;Lcaud&quot;,
+    &quot;Lhippo&quot;,
+    &quot;Lpal&quot;,
+    &quot;Lput&quot;,
+    &quot;Lthal&quot;,
+    &quot;Ramyg&quot;,
+    &quot;Raccumb&quot;,
+    &quot;Rcaud&quot;,
+    &quot;Rhippo&quot;,
+    &quot;Rpal&quot;,
+    &quot;Rput&quot;,
+    &quot;Rthal&quot;,
+    &quot;Age&quot;,
+    &quot;Gender (1-Male)&quot;,
+    &quot;Handedness (1-Right)&quot;,
+    &quot;PBM_Comorbid_Control&quot;,
+    &quot;Years_Education&quot;,
+    &quot;Diagnosis_Main&quot;
+  ],
+  &quot;diagnostic_categories&quot;: [
+    &quot;ADHD_Pure&quot;,
+    &quot;BD&quot;,
+    &quot;Control&quot;,
+    &quot;NA_Psychosis&quot;,
+    &quot;Psychotic_Depression&quot;
+  ],
+  &quot;synthetic_method&quot;: &quot;Independent arbitrary distributions; no fitting to patient values&quot;,
+  &quot;input_sha256&quot;: &quot;d43ecddf35c0f3b262c1de0a92871dace9fd34f352c849994c06337215725d71&quot;,
+  &quot;python&quot;: &quot;3.12.10&quot;,
+  &quot;versions&quot;: {
+    &quot;scikit-learn&quot;: &quot;1.9.1&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;scipy&quot;: &quot;1.18.1&quot;
+  },
+  &quot;split&quot;: &quot;stratified 60/20/20; final fit train+validation&quot;,
+  &quot;parameters&quot;: {
+    &quot;candidate_depths&quot;: [
+      2,
+      3,
+      5
+    ],
+    &quot;selected_max_depth&quot;: 5,
+    &quot;min_samples_leaf&quot;: 3,
+    &quot;class_weight&quot;: &quot;balanced&quot;,
+    &quot;criterion&quot;: &quot;gini&quot;,
+    &quot;imputation&quot;: &quot;median&quot;,
+    &quot;selection_metric&quot;: &quot;macro_f1&quot;
+  },
+  &quot;partitions&quot;: {
+    &quot;train&quot;: {
+      &quot;n&quot;: 180,
+      &quot;classes&quot;: {
+        &quot;ADHD_Pure&quot;: 36,
+        &quot;BD&quot;: 36,
+        &quot;Control&quot;: 36,
+        &quot;Psychotic_Depression&quot;: 36,
+        &quot;NA_Psychosis&quot;: 36
+      }
+    },
+    &quot;validation&quot;: {
+      &quot;n&quot;: 60,
+      &quot;classes&quot;: {
+        &quot;BD&quot;: 12,
+        &quot;Psychotic_Depression&quot;: 12,
+        &quot;NA_Psychosis&quot;: 12,
+        &quot;Control&quot;: 12,
+        &quot;ADHD_Pure&quot;: 12
+      }
+    },
+    &quot;test&quot;: {
+      &quot;n&quot;: 60,
+      &quot;classes&quot;: {
+        &quot;BD&quot;: 12,
+        &quot;NA_Psychosis&quot;: 12,
+        &quot;Psychotic_Depression&quot;: 12,
+        &quot;Control&quot;: 12,
+        &quot;ADHD_Pure&quot;: 12
+      }
+    }
+  }
+}</pre></html>

@@ -1,0 +1,2 @@
+# Preservar os bytes e o checksum do anexo original.
+data/restricted/fernanda1.csv -text

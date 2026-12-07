@@ -1,0 +1,90 @@
+{
+  "project": "NeuroVolumes",
+  "data_kind": "synthetic",
+  "seed": 42,
+  "schema": [
+    "ID_ESNA",
+    "ICV",
+    "Laccumb",
+    "Lamyg",
+    "Lcaud",
+    "Lhippo",
+    "Lpal",
+    "Lput",
+    "Lthal",
+    "Ramyg",
+    "Raccumb",
+    "Rcaud",
+    "Rhippo",
+    "Rpal",
+    "Rput",
+    "Rthal",
+    "Age",
+    "Gender (1-Male)",
+    "Handedness (1-Right)",
+    "PBM_Comorbid_Control",
+    "Years_Education",
+    "Diagnosis_Main"
+  ],
+  "diagnostic_categories": [
+    "ADHD_Pure",
+    "BD",
+    "Control",
+    "NA_Psychosis",
+    "Psychotic_Depression"
+  ],
+  "synthetic_method": "Independent arbitrary distributions; no fitting to patient values",
+  "input_sha256": "d43ecddf35c0f3b262c1de0a92871dace9fd34f352c849994c06337215725d71",
+  "python": "3.12.10",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "split": "stratified 60/20/20; final fit train+validation",
+  "parameters": {
+    "candidate_depths": [
+      2,
+      3,
+      5
+    ],
+    "selected_max_depth": 5,
+    "min_samples_leaf": 3,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "imputation": "median",
+    "selection_metric": "macro_f1"
+  },
+  "partitions": {
+    "train": {
+      "n": 180,
+      "classes": {
+        "ADHD_Pure": 36,
+        "BD": 36,
+        "Control": 36,
+        "Psychotic_Depression": 36,
+        "NA_Psychosis": 36
+      }
+    },
+    "validation": {
+      "n": 60,
+      "classes": {
+        "BD": 12,
+        "Psychotic_Depression": 12,
+        "NA_Psychosis": 12,
+        "Control": 12,
+        "ADHD_Pure": 12
+      }
+    },
+    "test": {
+      "n": 60,
+      "classes": {
+        "BD": 12,
+        "NA_Psychosis": 12,
+        "Psychotic_Depression": 12,
+        "Control": 12,
+        "ADHD_Pure": 12
+      }
+    }
+  }
+}

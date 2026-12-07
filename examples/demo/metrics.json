@@ -1,0 +1,280 @@
+{
+  "data_kind": "synthetic",
+  "classes": [
+    "ADHD_Pure",
+    "BD",
+    "Control",
+    "NA_Psychosis",
+    "Psychotic_Depression"
+  ],
+  "features": [
+    "Laccumb",
+    "Lamyg",
+    "Lcaud",
+    "Lhippo",
+    "Lpal",
+    "Lput",
+    "Lthal",
+    "Ramyg",
+    "Raccumb",
+    "Rcaud",
+    "Rhippo",
+    "Rpal",
+    "Rput",
+    "Rthal"
+  ],
+  "missing_values": {
+    "Laccumb": 0,
+    "Lamyg": 0,
+    "Lcaud": 0,
+    "Lhippo": 0,
+    "Lpal": 0,
+    "Lput": 0,
+    "Lthal": 0,
+    "Ramyg": 0,
+    "Raccumb": 0,
+    "Rcaud": 0,
+    "Rhippo": 0,
+    "Rpal": 0,
+    "Rput": 0,
+    "Rthal": 0
+  },
+  "partitions": {
+    "train": {
+      "n": 180,
+      "classes": {
+        "ADHD_Pure": 36,
+        "BD": 36,
+        "Control": 36,
+        "Psychotic_Depression": 36,
+        "NA_Psychosis": 36
+      }
+    },
+    "validation": {
+      "n": 60,
+      "classes": {
+        "BD": 12,
+        "Psychotic_Depression": 12,
+        "NA_Psychosis": 12,
+        "Control": 12,
+        "ADHD_Pure": 12
+      }
+    },
+    "test": {
+      "n": 60,
+      "classes": {
+        "BD": 12,
+        "NA_Psychosis": 12,
+        "Psychotic_Depression": 12,
+        "Control": 12,
+        "ADHD_Pure": 12
+      }
+    }
+  },
+  "selection": [
+    {
+      "max_depth": 2,
+      "validation_macro_f1": 0.3477674037674038
+    },
+    {
+      "max_depth": 3,
+      "validation_macro_f1": 0.4597231968810916
+    },
+    {
+      "max_depth": 5,
+      "validation_macro_f1": 0.5436285313564416
+    }
+  ],
+  "selected_max_depth": 5,
+  "final_fit_n": 240,
+  "tree": {
+    "accuracy": 0.48333333333333334,
+    "balanced_accuracy": 0.4833333333333333,
+    "macro_f1": 0.47863203463203463,
+    "confusion_matrix": [
+      [
+        8,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        5,
+        4,
+        1,
+        0
+      ],
+      [
+        2,
+        5,
+        3,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        9
+      ]
+    ],
+    "per_class": {
+      "ADHD_Pure": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 12.0
+      },
+      "BD": {
+        "precision": 0.3125,
+        "recall": 0.4166666666666667,
+        "f1-score": 0.35714285714285715,
+        "support": 12.0
+      },
+      "Control": {
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1-score": 0.2857142857142857,
+        "support": 12.0
+      },
+      "NA_Psychosis": {
+        "precision": 0.4,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.36363636363636365,
+        "support": 12.0
+      },
+      "Psychotic_Depression": {
+        "precision": 0.6923076923076923,
+        "recall": 0.75,
+        "f1-score": 0.72,
+        "support": 12.0
+      },
+      "accuracy": 0.48333333333333334,
+      "macro avg": {
+        "precision": 0.4809615384615384,
+        "recall": 0.4833333333333333,
+        "f1-score": 0.47863203463203463,
+        "support": 60.0
+      },
+      "weighted avg": {
+        "precision": 0.48096153846153844,
+        "recall": 0.48333333333333334,
+        "f1-score": 0.4786320346320346,
+        "support": 60.0
+      }
+    }
+  },
+  "baseline": {
+    "accuracy": 0.2,
+    "balanced_accuracy": 0.2,
+    "macro_f1": 0.06666666666666667,
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "ADHD_Pure": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1-score": 0.3333333333333333,
+        "support": 12.0
+      },
+      "BD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "Control": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "NA_Psychosis": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "Psychotic_Depression": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "accuracy": 0.2,
+      "macro avg": {
+        "precision": 0.04,
+        "recall": 0.2,
+        "f1-score": 0.06666666666666667,
+        "support": 60.0
+      },
+      "weighted avg": {
+        "precision": 0.04000000000000001,
+        "recall": 0.2,
+        "f1-score": 0.06666666666666667,
+        "support": 60.0
+      }
+    }
+  },
+  "feature_importance": {
+    "Laccumb": 0.4378132109364089,
+    "Lamyg": 0.05311425219674855,
+    "Lcaud": 0.0,
+    "Lhippo": 0.049646443105415085,
+    "Lpal": 0.0,
+    "Lput": 0.047952678045293066,
+    "Lthal": 0.024782414714941633,
+    "Ramyg": 0.00903467424759431,
+    "Raccumb": 0.20763377343012024,
+    "Rcaud": 0.03476515512198597,
+    "Rhippo": 0.0,
+    "Rpal": 0.03475959414511893,
+    "Rput": 0.037490238288282796,
+    "Rthal": 0.06300756576809045
+  }
+}
