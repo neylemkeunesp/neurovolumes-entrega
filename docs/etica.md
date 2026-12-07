@@ -1,6 +1,36 @@
-# Ética e limites
+# Ética, privacidade e limites
 
-Toda análise, teste, relatório e vídeo utiliza dados sintéticos gerados do zero. Somente nomes de colunas e categorias foram preservados da fonte. Não copiamos registros, prevalências ou estatísticas de pacientes. Diferenças entre grupos são arbitrárias e não representam efeitos conhecidos de doenças.
-A CLI rejeita modo real e IDs sem SYN-. Esse prefixo não certifica origem sintética: usar o gerador incluído. A execução é local e não usa APIs de IA ou rede; a instalação de dependências usa rede.
-O arquivo real previamente autorizado foi retirado da versão atual do Git e preservado localmente em data/restricted, agora ignorado. Commits antigos ainda contêm esse arquivo. O repositório permanece privado: não se declara seu histórico livre de dados reais. O ZIP demonstrativo exclui esse diretório e .git.
-Não reinterpretar NA_Psychosis como esquizofrenia. As codificações de campos auxiliares são escolhas demonstrativas, não dicionário clínico validado. Não há diagnóstico individual, inferência causal ou validação clínica. A avaliação acadêmica se concentra no desenvolvimento assistido por IA e na correção do fluxo.
+## Dados sintéticos
+
+Toda análise, teste, relatório e demonstração do NeuroAtlas Robust utiliza dados gerados artificialmente. Somente nomes de colunas, classes e estrutura tabular são preservados. Registros, prevalências, distribuições e relações com doenças não são copiados da base real.
+
+Os efeitos plantados nos cenários são Truths de teste do simulador. Não são estimativas de pacientes e não podem ser usados para confirmar achados publicados.
+
+## Proteção de participantes
+
+Nenhum CSV real deve ser adicionado ao código, testes, examples, relatórios, vídeos, packages de entrega ou novos commits. O prefixo `SYN-` é apenas uma proteção operacional; ele não comprova anonimização. O modo real deve ser rejeitado pela demonstração.
+
+O arquivo real previamente tratado fora da versão corrente do Git. O histórico privado existente contém versões anteriores e não deve ser descrito como livre de dados. O repositório deve permanecer privado e o pacote final deve excluir `.git` e diretórios restritos.
+
+## Interpretação
+
+Resultados sintéticos não Establishing:
+
+- validade clínica ou diagnóstica;
+- biomarcadores;
+- causalidade;
+- mecanismos de doença;
+- eficácia de tratamento;
+- prevalência ou risco populacional.
+
+Literatura será usada como contexto e formulação de hipóteses, não como validação da base sintética. As quatro camadas — verdade do simulador, observação computacional, contexto da literatura e conclusão permitida — devem permanecer separadas.
+
+## Equidade e limitações
+
+O pipeline não controla centro de aquisição, scanner, protocolo, medicamentos, comorbidades, escolaridade ou todos os fatores de confusão. Variáveis demográficas não entram no modelo principal. Análises com covariáveis, se futures, serão exploratórias, ajustadas e explicitamente interpretadas.
+
+Não reinterpretar `NA_Psychosis` como esquizofrenia. Não usar as codificações demonstrativas dos campos auxiliares como dicionário clínico validado. Não fazer recomendação individual a partir de qualquer saída.
+
+## Transparência
+
+O relatório deve indicar dados sintéticos, cenário, seed, parâmetros, partições, métricas, limitações e referências. Comandos realmente executados e resultados observados devem ser registrados em `docs/validacao.md`; verificações não executadas não devem ser declaradas.

@@ -1,0 +1,195 @@
+schema_version: 1
+project: NeuroAtlas Robust
+scope: literature-informed domain metadata; not clinical validation
+
+regions:
+  - id: nucleus_accumbens
+    source_columns: [Laccumb, Raccumb]
+    canonical_name: Núcleo accumbens
+    mapping_status: provisional
+    functional_system: basal_ganglia
+    primary_functions:
+      - Recompensa e detecção de recompensa
+      - Motivação e comportamento orientado por recompensa
+      - Integração de circuitos ventrais do estriado
+    related_conditions:
+      - ADHD
+      - Psychotic disorders
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+        evidence_type: review
+        scope: functional
+        claim: O estriado ventral, que inclui o núcleo accumbens, participa de funções límbicas de recompensa e aversão.
+      - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em ADHD, uma meta-análise encontrou volume de accumbens menor que em controles, com efeito pequeno.
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em esquizofrenia, uma meta-análise encontrou volume de accumbens menor que em controles; não usar como equivalência para NA_Psychosis.
+
+  - id: amygdala
+    source_columns: [Lamyg, Ramyg]
+    canonical_name: Amígdala
+    mapping_status: provisional
+    functional_system: limbic
+    primary_functions:
+      - Processamento emocional e saliência
+      - Processamento de medo e respostas emocionales
+      - Aprendizagem e memória emocional
+    related_conditions:
+      - ADHD
+      - Bipolar disorder
+      - Psychotic disorders
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK538491/
+        evidence_type: review
+        scope: functional
+        claim: A amígdala participa de respostas emocionais, medo, ansiedade, agressividade, memória e tomada de decisão.
+      - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em ADHD, uma meta-análise encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.
+      - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles.
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em esquizofrenia, uma meta-análise encontrou volume amigdalino menor que em controles; não usar como equivalência para NA_Psychosis.
+
+  - id: caudate
+    source_columns: [Lcaud, Rcaud]
+    canonical_name: Núcleo caudado
+    mapping_status: provisional
+    functional_system: basal_ganglia
+    primary_functions:
+      - Controle e seleção de ações
+      - Aprendizagem procedural e memória
+      - Integração corticoestriatal
+    related_conditions:
+      - ADHD
+      - Huntington disease
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+        evidence_type: review
+        scope: functional
+        claim: O caudado integra os circuitos corticoestriatais e participa de controle motor e funções executivas.
+      - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em ADHD, uma meta-análise encontrou volume caudado menor que em controles, com efeito pequeno.
+
+  - id: hippocampus
+    source_columns: [Lhippo, Rhippo]
+    canonical_name: Hipocampo
+    mapping_status: provisional
+    functional_system: limbic
+    primary_functions:
+      - Consolidação de memória declarativa
+      - Memória espacial
+      - Aprendizado e formação de memórias
+    related_conditions:
+      - ADHD
+      - Bipolar disorder
+      - Psychotic disorders
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK538491/
+        evidence_type: review
+        scope: functional
+        claim: O hipocampo é importante para a consolidação de memória e para memória espacial.
+      - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em ADHD, uma meta-análise encontrou volume hipocampal menor que em controles, com efeito pequeno.
+      - url: https://pubmed.ncbi.nlm.nih.gov/34038834/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles.
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em esquizofrenia, uma meta-análise encontrou volume hipocampal menor que em controles; não usar como equivalência para NA_Psychosis.
+
+  - id: pallidum
+    source_columns: [Lpal, Rpal]
+    canonical_name: unresolved — provável globo pálido, pendente de verificação documental
+    mapping_status: unresolved
+    functional_system: basal_ganglia
+    primary_functions: []
+    related_conditions: []
+    references: []
+    caveat: Não expandir o rótulo para uma estrutura canônica sem verificar a proveniência da coluna na base de origem.
+
+  - id: putamen
+    source_columns: [Lput, Rput]
+    canonical_name: Putâmen
+    mapping_status: provisional
+    functional_system: basal_ganglia
+    primary_functions:
+      - Controle motor
+      - Aprendizagem e reforço
+      - Integração de informações corticoestriatais
+    related_conditions:
+      - ADHD
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK542170/
+        evidence_type: review
+        scope: functional
+        claim: O putâmen participa de aprendizagem, controle motor, fala, recompensa, cognição e dependência.
+      - url: https://pubmed.ncbi.nlm.nih.gov/28219628/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em ADHD, uma meta-análise encontrou volume putaminal menor que em controles, com efeito pequeno.
+
+  - id: thalamus
+    source_columns: [Lthal, Rthal]
+    canonical_name: Tálamo
+    mapping_status: provisional
+    functional_system: thalamic
+    primary_functions:
+      - Relé e processamento de informações sensoriais e motoras
+      - Regulation de atenção, alerta e consciência
+      - Mediação de redes corticais e subcorticais
+    related_conditions:
+      - Bipolar disorder
+      - Psychotic disorders
+    references:
+      - url: https://www.ncbi.nlm.nih.gov/books/NBK542184/
+        evidence_type: review
+        scope: functional
+        claim: O tálamo retransmite e processa sinais sensoriais e motores e participa de atenção e alerta.
+      - url: https://pubmed.ncbi.nlm.nih.gov/26857596/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em transtorno bipolar, um estudo ENIGMA encontrou volumes menores de hipocampo e tálamo em pacientes que em controles.
+      - url: https://pubmed.ncbi.nlm.nih.gov/26033243/
+        evidence_type: meta-analysis
+        scope: structural
+        claim: Em esquizofrenia, uma meta-análise encontrou volume talâmico menor que em controles; não usar como equivalência para NA_Psychosis.
+
+functional_systems:
+  - id: limbic
+    canonical_name: Sistema límbico
+    region_ids: [amygdala, hippocampus]
+    aggregation: mean of within-subject z-scored regional volumes
+  - id: basal_ganglia
+    canonical_name: Gânglios da base
+    region_ids: [nucleus_accumbens, caudate, putamen]
+    aggregation: mean of within-subject z-scored regional volumes
+  - id: thalamic
+    canonical_name: Sistema talâmico
+    region_ids: [thalamus]
+    aggregation: mean of within-subject z-scored regional volumes
+  - id: unresolved
+    canonical_name: Estrutura pendente de verificação
+    region_ids: [pallidum]
+    aggregation: excluded until mapping is verified
+
+literature_policy:
+  - Literature supplies context and hypotheses, not validation of synthetic results.
+  - Never treat a group difference as causal or diagnostic.
+  - Do not reinterpret NA_Psychosis as schizophrenia.
+  - Store claims, evidence type, scope and source URL with every cited statement.

@@ -1,5 +1,43 @@
 # Uso de IA
 
-Em 06/12/2026, Codex auxiliou a leitura do enunciado, a especificação, o AGENTS.md, o código, os testes e a documentação. Após orientação do usuário, o projeto foi reformulado como demonstração inteiramente sintética, mantendo apenas nomes de colunas e categorias da fonte. A revisão final e a gravação cabem ao aluno. Não houve revisão independente ou validação clínica.
-Como componente, utiliza árvore de decisão local: Gini, folha mínima 3, pesos balanceados, profundidade entre 2, 3 e 5, semente 42. Seleção por macro-F1 na validação, partições 60/20/20, reajuste em treino+validação e teste reservado. Mediana no pipeline. Não há LLM na execução da análise nem envio de dados para APIs.
-Os resultados são gerados apenas pela base sintética. O histórico de 2023 é contexto, não evidência reproduzida. IA não foi usada para inferir distribuições de pacientes ou para fabricar conclusões científicas. Verificações realizadas constam em docs/validacao.md.
+## Finalidade
+
+Este projeto demonstra desenvolvimento de software científico assistido por IA. A IA é usada como ferramenta de engenharia e, no pipeline analítico, como componente local de classificação por árvore de decisão.
+
+## IA como ferramenta de desenvolvimento
+
+As agentes de IA auxiliam:
+
+1. leitura do enunciado e recuperação dos requisitos;
+2. formulação da pergunta científica e do escopo;
+3. especificação de entradas, processamento, saídas, erros e critérios de aceite;
+4. planejamento modular e implementação do pipeline;
+5. geração e refatoração de testes;
+6. diagnóstico de falhas de validação;
+7. organização da base de conhecimento neuroanatômico;
+8. produção de documentação, relatório e roteiro do pitch.
+
+O uso da IA não constitui revisão científica independente. A validação do código e das afirmações continua sendo responsabilidade do aluno, e toda execução deve ser conferida por comandos reais.
+
+## IA como componente
+
+A árvore de decisão é um modelo de machine learning supervisionado local. O projeto audita sua estabilidade em partições repetidas e a compara com um classificador majoritário. O componente não é um LLM e não realiza chamada remota durante a análise.
+
+## Separação epistêmica
+
+O relatório e a documentação devem distinguir:
+
+- **verdade do simulador:** efeitos e relações deliberadamente inseridos pelo gerador;
+- **observação computacional:** métricas e estabilidade obtidas pelo pipeline;
+- **contexto da literatura:** anatomia, função e achados publicados;
+- **conclusão permitida:** interpretação estritamente delimitada ao cenário sintético.
+
+Recuperar um efeito plantado demonstra que o método detecta o sinal de teste; não confirma o estudo que motivou o cenário. Importância de uma variável em uma árvore não prova causalidade, biomarcador ou utilidade diagnóstica.
+
+## Transparência e limites
+
+- As ferramentas de IA podem cometer erros de código, citação e interpretação; por isso, comandos, saídas e fontes são verificados.
+- A IA não deve inventar tamanho amostral, aprovação ética, proveniência, desempenho ou consenso científico.
+- Referências devem ser recuperadas de fontes identificáveis; conhecimento sem fonte deve ser marcado como não verificado.
+- O mapeamento de rótulos abreviados para estruturas canônicas deve permanecer provisório até que a proveniência seja documentada.
+- A execução analítica será local. Nenhum dado de participante real deve ser enviado a API de IA.

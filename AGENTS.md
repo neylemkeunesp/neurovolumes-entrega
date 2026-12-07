@@ -1,12 +1,53 @@
 # Instruções para agentes
 
-Leia docs/specs/project_spec.md antes de alterar o código. Este projeto é uma ferramenta de pesquisa e ensino, sem uso diagnóstico individual.
+Leia `docs/proposta.md` e `docs/specs/project_spec.md` antes de alterar o projeto. Este é um pipeline local de pesquisa e ensino, sem uso diagnóstico individual.
 
-- Use somente dados sintéticos nos testes, exemplos e demonstrações públicas.
-- Escopo atual: apenas dados sintéticos em análises, testes, exemplos, relatórios e vídeos. Preservar somente nomes das 22 colunas e cinco categorias da fonte. Não copiar registros nem estimar distribuições da base real. data/restricted é local e ignorado; não adicionar ao Git. O histórico privado contém o arquivo previamente autorizado e não deve ser tornado público.
-- Não invente resultados, tamanho amostral, aprovação ética, origem da base ou desempenho clínico. Identifique os resultados sintéticos em todos os relatórios.
-- Separe treino, validação e teste por participante; rejeite identificadores repetidos. Ajuste imputação e modelo apenas no treino durante a seleção. O teste não participa da escolha dos hiperparâmetros.
-- Registre configuração, semente, versões, checksum da entrada e distribuição das classes. Não registre linhas individuais nos relatórios.
-- Preserve o escopo: CSV tabular, classificação multiclasse, árvore de decisão, baseline e relatório agregado. Não adicione APIs remotas, diagnóstico clínico ou publicação automática.
-- Execute `python -m pytest -q` e a demonstração documentada antes de considerar uma alteração validada.
-- Consulte `.agents/skills/revisao-cientifica/SKILL.md` para revisar resultados.
+## Escopo
+
+- Implemente o NeuroAtlas Robust conforme a especificação: dados sintéticos, três cenários, auditoria de robustez, base neuroanatômica e relatório em quatro camadas epistêmicas.
+- Preserve os nomes das 22 colunas e as cinco classes exatamente como definidos na spec.
+- Use somente dados sintéticos em código, testes, exemplos, relatórios e vídeos.
+- Não copie registros, prevalências, distribuições ou estatísticas de uma base real. O gerador não pode ler `fernanda1.csv` nem `data/restricted`.
+- O arquivo real previamente tratado fora da versão corrente do Git e não deve ser adicionado a novos commits, packages ou artefatos.
+- O prefixo `SYN-` é proteção operacional, não prova de anonimização. O modo real deve ser rejeitado.
+- Não reinterpretar `NA_Psychosis` como esquizofrenia.
+
+## Neuroanatomia e literatura
+
+- Use a base de conhecimento em `knowledge/regions.yaml` como fonte estruturada do mapeamento e do contexto.
+- Separe `source_columns` de `canonical_name`. Mantenha `Lpal`/`Rpal` como mapeamento provisório até verificação documental.
+- Não invente funções, relações com doenças, tamanho amostral, aprovação ética, origem dos dados, consenso científico ou performance.
+- Toda afirmação anatômica ou clínica deve estar ligada a uma referência identificável e qualificada quanto ao escopo e ao tipo de evidência.
+- Literatura motiva hipóteses e interpreta o relatório; ela não valida resultados sintéticos nem comprova causalidade.
+
+## Pipelines e vazamento
+
+- Ajuste imputação, normalização, padronização, feature engineering e seleção de hiperparâmetros somente com dados de treino.
+- Particione participantes por repetição, estratificando por classe. Nunca reutilize um participante entre partições da mesma repetição.
+- Selecione a profundidade na validação; reajuste o modelo escolhido em treino+validação e avalie no teste da repetição.
+- Compare o modelo com `DummyClassifier(strategy="most_frequent")` em todas as repetições.
+- Não apresente a melhor partição ou a melhor árvore como achado principal. Reporte distribuição, dispersão e estabilidade.
+- Trate frequência de seleção e importance como propriedades do modelo, nunca como causalidade ou biomarcador.
+
+## Componentes de robustez
+
+- Implemente os cenários `null`, `weak` e `confounded` com parâmetros, seeds e verdade do simulador explícitos.
+- Registre por repetição: macro-F1, acurácia balanceada, acurácia, métricas por classe, matriz de confusão e diferença contra o baseline.
+- Produza e versione os schemas de `metrics.json`, `stability.csv`, `ablation.csv`, `confusion_matrix.csv` e `manifest.yaml`.
+- Execute leave-one-region-out e implemente leave-one-feature-out quando aplicável.
+- Aplique os limiares de estabilidade pré-especificados; não os altere depois de observar os resultados.
+
+## Relatório e comunicação
+
+- O relatório deve separar: verdade do simulador, observação computacional, contexto da literatura e conclusão permitida.
+- Identifique visivelmente todos os resultados como sintéticos e não reproduza achados clínicos como se fossem válidos.
+- Explique a anatomia e as funções em linguagem acessível, sem sugerir que uma região isolada explica uma doença.
+- Mantenha o pitch entre 4 e 8 minutos e enquadre a contribuição como método de auditoria e desenvolvimento assistido por IA, não como ferramenta revolutionária de ML.
+
+## Qualidade e reprodutibilidade
+
+- Antes de considerar uma alteração validada, execute `python -m pytest -q` e a demonstração documentada.
+- Use saídas novas para não sobrescrever evidência anterior.
+- Registre comandos realmente executados, versões, seed, checksum e resultados observados em `docs/validacao.md`.
+- Atualize `requirements.txt` quando houver dependência nova e mantenha o ambiente reproduzível.
+- Consulte `.agents/skills/revisao-cientifica/SKILL.md` para a revisão final.
