@@ -41,5 +41,5 @@ Usar os 14 volumes regionais como preditores. ID, ICV e demografia ficam fora do
 | Vídeo de 4 a 8 minutos | docs/roteiro_video.md (gravação pendente) |
 
 ## Dados e histórico
-A versão atual contém somente CSV sintético rastreado. O arquivo real previamente enviado foi retirado da versão atual e permanece local em data/restricted, ignorado pelo Git. **Os commits antigos ainda contêm dados reais; o repositório permanece privado.** Não tornar público esse histórico. O pacote demonstrativo não inclui arquivos reais ou .git.
+A versão atual contém somente CSV sintético rastreado. **Este repositório foi criado sem histórico: nenhum commit contém dados reais.** O repositório anterior, privado, contém a base real e não deve ser tornado público. O pacote demonstrativo não inclui arquivos reais.
 Fonte contextual: [Brain Data Exploration, 09/07/2023](https://chatgpt.com/c/34c89deb-3bc5-472d-bd33-cdb35c195c34). A apresentação deve mostrar o processo de construção com IA, os testes e a execução sintética. Aplicação clínica está fora do escopo.

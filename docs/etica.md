@@ -10,7 +10,7 @@ Os efeitos plantados nos cenários são Truths de teste do simulador. Não são 
 
 Nenhum CSV real deve ser adicionado ao código, testes, examples, relatórios, vídeos, packages de entrega ou novos commits. O prefixo `SYN-` é apenas uma proteção operacional; ele não comprova anonimização. O modo real deve ser rejeitado pela demonstração.
 
-O arquivo real previamente tratado fora da versão corrente do Git. O histórico privado existente contém versões anteriores e não deve ser descrito como livre de dados. O repositório deve permanecer privado e o pacote final deve excluir `.git` e diretórios restritos.
+Este repositório foi criado sem histórico anterior: nenhum commit contém dados de participantes reais. O repositório anterior, privado, contém versões com a base real e não deve ser publicado nem usado como base de entrega. O pacote final não deve incluir diretórios restritos nem arquivos sem rastreio com dados reais.
 
 ## Interpretação
 

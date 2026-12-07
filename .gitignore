@@ -6,3 +6,6 @@ data/restricted/
 outputs/
 *.pkl
 *.joblib
+.DS_Store
+fernanda1.csv
+conversa_neurovolumes.md

@@ -1,2 +1,2 @@
-# Preservar os bytes e o checksum do anexo original.
-data/restricted/fernanda1.csv -text
+# Preservar os bytes e o checksum do CSV sintetico.
+data/synthetic_demo.csv -text

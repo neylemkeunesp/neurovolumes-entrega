@@ -52,7 +52,7 @@ Fala: "Os testes utilizam bases sintéticas pequenas. Verificam participantes re
 
 Mostrar: docs/etica.md e lista de próximos passos.
 
-Fala: "Nenhum dado real de participante está incluído nos materiais desta demonstração. O processamento é local e as saídas são agregadas. Preservamos apenas nomes de colunas e categorias. O gerador não lê valores da base real e a execução é exclusivamente sintética. O histórico privado contém o arquivo enviado antes da reformulação, mas a versão atual e o pacote de entrega não o incluem. Este protótipo não controla idade, sexo, volume intracraniano ou centro de aquisição, e ainda não tem validação externa. Sua contribuição é oferecer um procedimento funcional e auditável para a pesquisa. A atividade se conclui com o artefato funcional, seus testes e esta demonstração sintética; aplicar a dados reais está fora do escopo."
+Fala: "Nenhum dado real de participante está incluído nos materiais desta demonstração. O processamento é local e as saídas são agregadas. Preservamos apenas nomes de colunas e categorias. O gerador não lê valores da base real e a execução é exclusivamente sintética. O repositório anterior, privado, contém o arquivo enviado antes da reformulação; o repositório de entrega foi criado sem histórico e não o inclui. Este protótipo não controla idade, sexo, volume intracraniano ou centro de aquisição, e ainda não tem validação externa. Sua contribuição é oferecer um procedimento funcional e auditável para a pesquisa. A atividade se conclui com o artefato funcional, seus testes e esta demonstração sintética; aplicar a dados reais está fora do escopo."
 
 ## Antes da gravação
 

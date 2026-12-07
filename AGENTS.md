@@ -51,3 +51,10 @@ Leia `docs/proposta.md` e `docs/specs/project_spec.md` antes de alterar o projet
 - Registre comandos realmente executados, versões, seed, checksum e resultados observados em `docs/validacao.md`.
 - Atualize `requirements.txt` quando houver dependência nova e mantenha o ambiente reproduzível.
 - Consulte `.agents/skills/revisao-cientifica/SKILL.md` para a revisão final.
+
+## Entrega e proteção de dados
+
+- Este repositório foi criado sem histórico: nenhum commit contém dados de participantes reais.
+- Nunca copie `fernanda1.csv`, `conversa_neurovolumes.md` ou qualquer arquivo de `data/restricted` para este repositório ou para o pacote de entrega.
+- O repositório anterior, privado, contém a base real e não deve ser publicado nem usado como base de entrega.
+- Antes de publicar, confirme que não há arquivos sem rastreio com dados reais na árvore de trabalho.
