@@ -38,7 +38,7 @@ Usar os 14 volumes regionais como preditores. ID, ICV e demografia ficam fora do
 | Dependências e reprodutibilidade | requirements.txt; examples/demo/manifest.yaml |
 | Ética e limites | docs/etica.md |
 | Evidência de execução | docs/validacao.md; examples/demo/ |
-| Vídeo de 4 a 8 minutos | docs/roteiro_video.md (gravação pendente) |
+| Vídeo de 4 a 8 minutos | docs/roteiro_video.md; trecho de 1 min com narração do autor em docs/video/pitch_trecho_voz_ney.mp4 (versão completa pendente) |
 
 ## Dados e histórico
 A versão atual contém somente CSV sintético rastreado. **Este repositório foi criado sem histórico: nenhum commit contém dados reais.** O repositório anterior, privado, contém a base real e não deve ser tornado público. O pacote demonstrativo não inclui arquivos reais.
