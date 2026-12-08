@@ -1,0 +1,263 @@
+{
+  "generator": "neurovolumes.synthetic",
+  "data_kind": "synthetic",
+  "scenario": "confounded",
+  "seed": 42,
+  "per_class": 60,
+  "n_participants": 300,
+  "missing_vol": 0.05,
+  "missing_demo": 0.03,
+  "planted_effects": [
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": 0.024,
+      "mechanism": "age"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": 0.02,
+      "mechanism": "icv"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "BD",
+      "relative_effect": -0.012,
+      "mechanism": "age"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "BD",
+      "relative_effect": -0.01,
+      "mechanism": "icv"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "Control",
+      "relative_effect": -0.0,
+      "mechanism": "age"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "Control",
+      "relative_effect": 0.0,
+      "mechanism": "icv"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": 0.012,
+      "mechanism": "age"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.04,
+      "mechanism": "icv"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "Psychotic_Depression",
+      "relative_effect": -0.04,
+      "mechanism": "age"
+    },
+    {
+      "region": "all",
+      "columns": [
+        "Laccumb",
+        "Lamyg",
+        "Lcaud",
+        "Lhippo",
+        "Lpal",
+        "Lput",
+        "Lthal",
+        "Ramyg",
+        "Raccumb",
+        "Rcaud",
+        "Rhippo",
+        "Rpal",
+        "Rput",
+        "Rthal"
+      ],
+      "class": "Psychotic_Depression",
+      "relative_effect": -0.02,
+      "mechanism": "icv"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "caudate",
+      "columns": [
+        "Lcaud",
+        "Rcaud"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.03,
+      "mechanism": "laterality"
+    }
+  ],
+  "disclaimer": "Efeitos plantados didáticos; não são achados clínicos."
+}

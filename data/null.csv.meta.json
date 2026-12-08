@@ -1,0 +1,12 @@
+{
+  "generator": "neurovolumes.synthetic",
+  "data_kind": "synthetic",
+  "scenario": "null",
+  "seed": 42,
+  "per_class": 60,
+  "n_participants": 300,
+  "missing_vol": 0.05,
+  "missing_demo": 0.03,
+  "planted_effects": [],
+  "disclaimer": "Efeitos plantados didáticos; não são achados clínicos."
+}

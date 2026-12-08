@@ -287,7 +287,7 @@ python neurovolumes.py generate --scenario null --output data/null.csv --seed 42
 python neurovolumes.py run --input data/null.csv --scenario null --output outputs/null-run-$(date +%Y%m%d-%H%M%S)
 ```
 
-A CLI atual ainda não aceita `--scenario`, `--missing-vol`, `--missing-demo` nem `--force`; até que implemente, os comandos acima descrevem o alvo, e cada execução deve usar caminhos de saída novos.
+A CLI aceita `--scenario`, `--missing-vol`, `--missing-demo`, `--repetitions` e `--force`. Sem `--force`, cada execução exige um caminho de saída novo, para não sobrescrever evidência anterior.
 
 Os testes cobrirão, no mínimo:
 
@@ -317,3 +317,29 @@ Os testes cobrirão, no mínimo:
 8. O mapeamento canônico de abreviações não verificadas permanece marcado como `provisional` ou `unresolved`, e `Lpal`/`Rpal` permanecem `unresolved`.
 9. O artefato funciona como demonstração de desenvolvimento científico assistido por IA.
 10. O pitch de 4 a 8 minutos explica problema, spec, harness, IA, testes, reprodutibilidade e ética.
+
+## 16. Pendências
+
+### 16.1 O cenário nulo não é um controle negativo suficiente (em aberto)
+
+Observado na execução de 08/12/2026, com os limiares de §9.3 exatamente como especificados: o
+cenário `null` marca o tálamo como estável. Duas causas medidas:
+
+- o baseline de §9.2 (`most_frequent`) obtém macro-F1 0,067, enquanto preditores de chance obtêm
+  0,195 (`stratified`) e 0,212 (`uniform`) nas mesmas partições; a árvore do pipeline obtém 0,216.
+  O critério `Δ ≥ 0,02` é satisfeito sem nenhum sinal;
+- os 14 volumes compartilham o fator de tamanho do gerador (correlação média fora da diagonal
+  0,293), o que produz frequência de seleção alta sem diferença entre classes.
+
+Decisão pendente do responsável. Opções e efeito medido no cenário `null`, pelas medianas
+observadas:
+
+1. **Baseline de chance em §9.2**: comparar com `DummyClassifier(strategy="uniform")` em vez de
+   `most_frequent`. O Δ mediano cai de 0,150 para 0,004 e a região deixa de ser marcada como
+   estável. Com `stratified` o Δ cai para 0,021, ainda no limiar.
+2. **Controle negativo em §9.3**: exigir que a região não seja marcada como estável quando a
+   mesma auditoria roda no cenário `null`.
+3. **Permutação**: comparar o Δ observado com a distribuição de Δ sob rótulos permutados.
+
+Nenhuma opção foi aplicada: §9.2 e §9.3 permanecem como especificados até decisão do responsável.
+

@@ -12,11 +12,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe neurovolumes.py run --input data/synthetic_demo.csv --output outputs/minha-execucao
 Start-Process outputs/minha-execucao/report.html
 ```
-Escolha um diretório novo a cada execução. No Linux/macOS, use .venv/bin/python. Para gerar outra base:
+Escolha um diretório novo a cada execução, ou use `--force` para substituir o destino indicado. No Linux/macOS, use .venv/bin/python.
+
+Os três cenários sintéticos, com ausências MCAR:
 ```powershell
-.\.venv\Scripts\python.exe neurovolumes.py generate --output data/outra_base.csv --seed 42 --per-class 60
+.\.venv\Scripts\python.exe neurovolumes.py generate --scenario null --output data/null.csv --seed 42 --missing-vol 0.05 --missing-demo 0.03
+.\.venv\Scripts\python.exe neurovolumes.py run --input data/null.csv --scenario null --output outputs/null-run
 ```
-O gerador funciona sem o arquivo original. A CLI aceita apenas modo synthetic, que é o padrão.
+Cenários aceitos: `null`, `weak` (padrão do gerador) e `confounded`. O gerador funciona sem o arquivo original e grava `data/<nome>.csv.meta.json` com os efeitos plantados e a declaração de que não são achados clínicos. A CLI aceita apenas modo synthetic, que é o padrão.
 
 ## Esquema preservado
 `ID_ESNA`, `ICV`, `Laccumb`, `Lamyg`, `Lcaud`, `Lhippo`, `Lpal`, `Lput`, `Lthal`, `Ramyg`, `Raccumb`, `Rcaud`, `Rhippo`, `Rpal`, `Rput`, `Rthal`, `Age`, `Gender (1-Male)`, `Handedness (1-Right)`, `PBM_Comorbid_Control`, `Years_Education`, `Diagnosis_Main`.
@@ -24,7 +27,11 @@ Categorias: **ADHD_Pure, BD, Control, NA_Psychosis, Psychotic_Depression**. Camp
 A base padrão tem 300 participantes artificiais, 60 por classe. Valores, IDs SYN-, frequências e relações entre variáveis são inventados pelo gerador, sem cópia ou ajuste aos valores reais. O equilíbrio das classes e as codificações auxiliares são escolhas didáticas.
 
 ## Análise demonstrativa
-Usar os 14 volumes regionais como preditores. ID, ICV e demografia ficam fora do modelo. Partições estratificadas 60/20/20; seleção de profundidade 2, 3 ou 5 na validação; folha mínima 3; pesos balanceados; semente 42. Imputação aprendida no treino. Reajuste em treino+validação e avaliação no teste reservado contra baseline majoritário. Métricas: macro-F1, acurácia balanceada, acurácia e matriz de confusão. Nenhum resultado constitui evidência clínica.
+Usar os 14 volumes regionais como preditores. ID, ICV e demografia ficam fora do modelo. 30 repetições com partições estratificadas 60/20/20 e `seed_r = seed_base + r`; seleção de profundidade 2, 3 ou 5 na validação; folha mínima 3; pesos balanceados; semente base 42. Imputação, padronização e seleção ajustadas apenas no treino. Reajuste em treino+validação e avaliação no teste reservado contra baseline majoritário.
+
+O resultado é reportado como distribuição, nunca como a melhor partição: mediana, quartis, extremos e desvio padrão de macro-F1, acurácia balanceada e acurácia. A estabilidade de seleção conta as variáveis que aparecem como nó de divisão na árvore final de cada repetição, e uma região só é marcada como estável quando cumpre simultaneamente os quatro critérios de §9.3. A ablação leave-one-region-out e leave-one-feature-out testa se o sinal depende de uma única região. As configurações secundárias de §6 (`icv_norm`, `asymmetry`, `systems`) são reportadas com `config=<nome>` e não entram nos limiares.
+
+Artefatos: `report.html`, `metrics.json`, `stability.csv`, `ablation.csv`, `confusion_matrix.csv` e `manifest.yaml`. Nenhum resultado constitui evidência clínica.
 
 ## Portfólio
 | Requisito | Arquivo |
@@ -34,10 +41,12 @@ Usar os 14 volumes regionais como preditores. ID, ICV e demografia ficam fora do
 | Harness e proteção de dados | AGENTS.md |
 | Skill de revisão | .agents/skills/revisao-cientifica/SKILL.md |
 | IA como ferramenta e componente | docs/uso_de_ia.md |
-| Testes pytest | tests/test_pipeline.py |
+| Testes pytest | tests/ |
 | Dependências e reprodutibilidade | requirements.txt; examples/demo/manifest.yaml |
 | Ética e limites | docs/etica.md |
 | Evidência de execução | docs/validacao.md; examples/demo/ |
+| Base de conhecimento e wiki | knowledge/regions.yaml; docs/wiki/index.md |
+| Artefatos de uma execução | examples/demo/ (metrics.json, stability.csv, ablation.csv, confusion_matrix.csv, manifest.yaml, report.html) |
 | Vídeo de 4 a 8 minutos | docs/video/pitch_neurovolumes.mp4 (6min53s, narração do autor); roteiro em docs/roteiro_video.md |
 
 ## Dados e histórico

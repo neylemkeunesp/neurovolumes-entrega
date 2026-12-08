@@ -1,89 +1,203 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroVolumes - relatório</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;color:#183247}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroAtlas Robust - relatório</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#183247}
 h1,h2{line-height:1.2}.notice{padding:18px;background:#fff3cd;border-left:5px solid #ad7300}
+.card{border:1px solid #ccd9df;padding:16px;margin:16px 0}
 table{border-collapse:collapse;width:100%;margin:20px 0}td,th{padding:9px;text-align:left;border-bottom:1px solid #ccd9df}
 th{background:#edf4f7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f7;padding:18px;font-size:13px}
 @media print{body{margin:12px;font-size:12px}table,pre{break-inside:avoid}}</style>
-<h1>NeuroVolumes</h1><p>Classificação exploratória de diagnósticos com volumes cerebrais.</p>
-<p class="notice">DADOS SINTÉTICOS: resultados demonstrativos, sem validade clínica.</p>
-<h2>Avaliação no teste reservado</h2><p>Macro-F1 pondera igualmente as classes. Acurácia balanceada é a média do recall por classe.</p>
-<table><tr><th>Modelo</th><th>Macro-F1</th><th>Acurácia balanceada</th><th>Acurácia</th></tr><tr><td>Árvore</td><td>0.479</td><td>0.483</td><td>0.483</td></tr><tr><td>Baseline</td><td>0.067</td><td>0.200</td><td>0.200</td></tr></table>
-<h2>Matriz de confusão da árvore</h2><p>Linhas: classe observada. Colunas: classe predita.</p>
-<table><tr><th>Observada / Predita</th><th>ADHD_Pure</th><th>BD</th><th>Control</th><th>NA_Psychosis</th><th>Psychotic_Depression</th></tr><tr><th>ADHD_Pure</th><td>8</td><td>3</td><td>0</td><td>1</td><td>0</td></tr><tr><th>BD</th><td>2</td><td>5</td><td>4</td><td>1</td><td>0</td></tr><tr><th>Control</th><td>2</td><td>5</td><td>3</td><td>2</td><td>0</td></tr><tr><th>NA_Psychosis</th><td>0</td><td>3</td><td>1</td><td>4</td><td>4</td></tr><tr><th>Psychotic_Depression</th><td>0</td><td>0</td><td>1</td><td>2</td><td>9</td></tr></table>
-<h2>Importância das variáveis</h2><p>Importância por redução de impureza no modelo ajustado; não representa causalidade ou biomarcador.</p>
-<table><tr><th>Variável</th><th>Importância</th></tr><tr><td>Laccumb</td><td>0.438</td></tr><tr><td>Raccumb</td><td>0.208</td></tr><tr><td>Rthal</td><td>0.063</td></tr><tr><td>Lamyg</td><td>0.053</td></tr><tr><td>Lhippo</td><td>0.050</td></tr><tr><td>Lput</td><td>0.048</td></tr><tr><td>Rput</td><td>0.037</td></tr><tr><td>Rcaud</td><td>0.035</td></tr><tr><td>Rpal</td><td>0.035</td></tr><tr><td>Lthal</td><td>0.025</td></tr><tr><td>Ramyg</td><td>0.009</td></tr><tr><td>Lcaud</td><td>0.000</td></tr><tr><td>Lpal</td><td>0.000</td></tr><tr><td>Rhippo</td><td>0.000</td></tr></table>
-<h2>Configuração e partições</h2><p>A seleção usou treino e validação. O modelo final foi reajustado em treino+validação. O teste foi reservado.</p><pre>{
-  &quot;partitions&quot;: {
-    &quot;train&quot;: {
-      &quot;n&quot;: 180,
-      &quot;classes&quot;: {
-        &quot;ADHD_Pure&quot;: 36,
-        &quot;BD&quot;: 36,
-        &quot;Control&quot;: 36,
-        &quot;Psychotic_Depression&quot;: 36,
-        &quot;NA_Psychosis&quot;: 36
-      }
-    },
-    &quot;validation&quot;: {
-      &quot;n&quot;: 60,
-      &quot;classes&quot;: {
-        &quot;BD&quot;: 12,
-        &quot;Psychotic_Depression&quot;: 12,
-        &quot;NA_Psychosis&quot;: 12,
-        &quot;Control&quot;: 12,
-        &quot;ADHD_Pure&quot;: 12
-      }
-    },
-    &quot;test&quot;: {
-      &quot;n&quot;: 60,
-      &quot;classes&quot;: {
-        &quot;BD&quot;: 12,
-        &quot;NA_Psychosis&quot;: 12,
-        &quot;Psychotic_Depression&quot;: 12,
-        &quot;Control&quot;: 12,
-        &quot;ADHD_Pure&quot;: 12
-      }
-    }
-  },
-  &quot;selection&quot;: [
+<h1>NeuroAtlas Robust</h1>
+<p>Auditoria de estabilidade de sinais neuroanatômicos em dados sintéticos.
+Cenário: <strong>weak</strong> · 30 repetições ·
+semente base 42.</p>
+<p class="notice">DADOS SINTÉTICOS: resultados demonstrativos, sem validade clínica.
+Não utilizar para decisões clínicas individuais.</p>
+
+<h2>1. Verdade do simulador</h2>
+<p>Efeitos plantados didáticos; não são achados clínicos. Origem dos efeitos:
+metadados do gerador.</p>
+<table><tr><th>Região</th><th>Colunas</th><th>Classe</th><th>Efeito relativo</th><th>Mecanismo</th></tr><tr><td>hippocampus</td><td>Lhippo;Rhippo</td><td>NA_Psychosis</td><td>-0.08</td><td>direct</td></tr><tr><td>hippocampus</td><td>Lhippo;Rhippo</td><td>Psychotic_Depression</td><td>-0.05</td><td>direct</td></tr><tr><td>hippocampus</td><td>Lhippo;Rhippo</td><td>BD</td><td>-0.04</td><td>direct</td></tr><tr><td>hippocampus</td><td>Lhippo;Rhippo</td><td>ADHD_Pure</td><td>-0.03</td><td>direct</td></tr><tr><td>amygdala</td><td>Lamyg;Ramyg</td><td>NA_Psychosis</td><td>-0.05</td><td>direct</td></tr><tr><td>amygdala</td><td>Lamyg;Ramyg</td><td>BD</td><td>-0.04</td><td>direct</td></tr><tr><td>caudate</td><td>Lcaud;Rcaud</td><td>ADHD_Pure</td><td>-0.06</td><td>direct</td></tr><tr><td>caudate</td><td>Lcaud;Rcaud</td><td>NA_Psychosis</td><td>0.02</td><td>direct</td></tr><tr><td>putamen</td><td>Lput;Rput</td><td>NA_Psychosis</td><td>0.03</td><td>direct</td></tr><tr><td>putamen</td><td>Lput;Rput</td><td>ADHD_Pure</td><td>-0.03</td><td>direct</td></tr></table>
+
+<h2>2. Observação computacional</h2>
+<h3>Desempenho no teste reservado</h3>
+<p>Distribuição ao longo das repetições; a melhor partição não é reportada como resultado.</p>
+<table><tr><th>Modelo</th><th>Métrica</th><th>mediana</th><th>q1</th><th>q3</th><th>mín</th><th>máx</th><th>desvio</th></tr><tr><td>Árvore</td><td>macro_f1</td><td>0.223</td><td>0.187</td><td>0.250</td><td>0.099</td><td>0.321</td><td>0.048</td></tr><tr><td>Árvore</td><td>balanced_accuracy</td><td>0.250</td><td>0.217</td><td>0.267</td><td>0.150</td><td>0.367</td><td>0.045</td></tr><tr><td>Árvore</td><td>accuracy</td><td>0.250</td><td>0.217</td><td>0.267</td><td>0.150</td><td>0.367</td><td>0.045</td></tr><tr><td>Baseline</td><td>macro_f1</td><td>0.067</td><td>0.067</td><td>0.067</td><td>0.067</td><td>0.067</td><td>0.000</td></tr><tr><td>Baseline</td><td>balanced_accuracy</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.000</td></tr><tr><td>Baseline</td><td>accuracy</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.200</td><td>0.000</td></tr><tr><td>Δ</td><td>macro_f1</td><td>0.156</td><td>0.120</td><td>0.184</td><td>0.033</td><td>0.255</td><td>0.048</td></tr></table>
+<p>Vitórias sobre o baseline com Δ macro-F1 ≥ 0,02:
+<strong>1.00</strong> das repetições (limiar de §9.3: 0,80).</p>
+<h3>Estabilidade de seleção</h3>
+<p>Frequência de seleção: a variável é nó de divisão na árvore final da repetição.</p>
+<table><tr><th>Variável</th><th>Frequência</th></tr><tr><td>Laccumb</td><td>0.57</td></tr><tr><td>Lamyg</td><td>0.60</td></tr><tr><td>Lcaud</td><td>0.67</td></tr><tr><td>Lhippo</td><td>0.87</td></tr><tr><td>Lpal</td><td>0.47</td></tr><tr><td>Lput</td><td>0.50</td></tr><tr><td>Lthal</td><td>0.47</td></tr><tr><td>Ramyg</td><td>0.80</td></tr><tr><td>Raccumb</td><td>0.23</td></tr><tr><td>Rcaud</td><td>0.67</td></tr><tr><td>Rhippo</td><td>0.63</td></tr><tr><td>Rpal</td><td>0.47</td></tr><tr><td>Rput</td><td>0.70</td></tr><tr><td>Rthal</td><td>0.87</td></tr></table>
+<h3>Veredito por região (§9.3)</h3>
+<table><tr><th>Região</th><th>Status</th><th>Claim</th><th>Frequência</th><th>Motivos</th></tr><tr><td>nucleus_accumbens</td><td>not_stable</td><td>False</td><td>Laccumb=0.57 / Raccumb=0.23</td><td>nenhuma coluna atinge o limiar de seleção</td></tr><tr><td>amygdala</td><td>stable</td><td>True</td><td>Lamyg=0.60 / Ramyg=0.80</td><td>—</td></tr><tr><td>caudate</td><td>stable</td><td>True</td><td>Lcaud=0.67 / Rcaud=0.67</td><td>—</td></tr><tr><td>hippocampus</td><td>stable</td><td>True</td><td>Lhippo=0.87 / Rhippo=0.63</td><td>—</td></tr><tr><td>pallidum</td><td>unresolved</td><td>False</td><td>Lpal=0.47 / Rpal=0.47</td><td>nenhuma coluna atinge o limiar de seleção; mapping_status unresolved: fora de qualquer claim de estabilidade</td></tr><tr><td>putamen</td><td>partially_stable</td><td>False</td><td>Lput=0.50 / Rput=0.70</td><td>apenas uma coluna atinge o limiar de seleção</td></tr><tr><td>thalamus</td><td>partially_stable</td><td>False</td><td>Lthal=0.47 / Rthal=0.87</td><td>apenas uma coluna atinge o limiar de seleção</td></tr></table>
+<h3>Configurações</h3>
+<p>As configurações secundárias de §6 não entram nos limiares de §9.3.</p>
+<table><tr><th>config</th><th>variáveis</th><th>vitórias</th><th>macro-F1 mediana</th><th>entra nos limiares</th></tr><tr><td>raw</td><td>14</td><td>1.00</td><td>0.223</td><td>sim</td></tr><tr><td>icv_norm</td><td>14</td><td>1.00</td><td>0.231</td><td>não</td></tr><tr><td>asymmetry</td><td>7</td><td>1.00</td><td>0.171</td><td>não</td></tr><tr><td>systems</td><td>3</td><td>1.00</td><td>0.238</td><td>não</td></tr></table>
+<h3>Ablação leave-one-region-out e leave-one-feature-out</h3>
+<table><tr><th>config</th><th>tipo</th><th>removido</th><th>vitórias</th><th>limiar</th><th>Δ mediana</th><th>efeito</th></tr><tr><td>loro:nucleus_accumbens</td><td>region</td><td>nucleus_accumbens</td><td>1.00</td><td>True</td><td>0.156</td><td>-0.000</td></tr><tr><td>loro:amygdala</td><td>region</td><td>amygdala</td><td>1.00</td><td>True</td><td>0.126</td><td>-0.030</td></tr><tr><td>loro:caudate</td><td>region</td><td>caudate</td><td>1.00</td><td>True</td><td>0.139</td><td>-0.017</td></tr><tr><td>loro:hippocampus</td><td>region</td><td>hippocampus</td><td>1.00</td><td>True</td><td>0.165</td><td>+0.009</td></tr><tr><td>loro:pallidum</td><td>region</td><td>pallidum</td><td>1.00</td><td>True</td><td>0.160</td><td>+0.004</td></tr><tr><td>loro:putamen</td><td>region</td><td>putamen</td><td>1.00</td><td>True</td><td>0.157</td><td>+0.001</td></tr><tr><td>loro:thalamus</td><td>region</td><td>thalamus</td><td>0.97</td><td>True</td><td>0.154</td><td>-0.002</td></tr><tr><td>lofo:Laccumb</td><td>feature</td><td>Laccumb</td><td>1.00</td><td>—</td><td>0.155</td><td>-0.001</td></tr><tr><td>lofo:Lamyg</td><td>feature</td><td>Lamyg</td><td>1.00</td><td>—</td><td>0.145</td><td>-0.011</td></tr><tr><td>lofo:Lcaud</td><td>feature</td><td>Lcaud</td><td>1.00</td><td>—</td><td>0.148</td><td>-0.008</td></tr><tr><td>lofo:Lhippo</td><td>feature</td><td>Lhippo</td><td>1.00</td><td>—</td><td>0.158</td><td>+0.002</td></tr><tr><td>lofo:Lpal</td><td>feature</td><td>Lpal</td><td>1.00</td><td>—</td><td>0.153</td><td>-0.003</td></tr><tr><td>lofo:Lput</td><td>feature</td><td>Lput</td><td>1.00</td><td>—</td><td>0.150</td><td>-0.006</td></tr><tr><td>lofo:Lthal</td><td>feature</td><td>Lthal</td><td>1.00</td><td>—</td><td>0.158</td><td>+0.002</td></tr><tr><td>lofo:Ramyg</td><td>feature</td><td>Ramyg</td><td>0.97</td><td>—</td><td>0.131</td><td>-0.025</td></tr><tr><td>lofo:Raccumb</td><td>feature</td><td>Raccumb</td><td>1.00</td><td>—</td><td>0.151</td><td>-0.005</td></tr><tr><td>lofo:Rcaud</td><td>feature</td><td>Rcaud</td><td>1.00</td><td>—</td><td>0.148</td><td>-0.008</td></tr><tr><td>lofo:Rhippo</td><td>feature</td><td>Rhippo</td><td>1.00</td><td>—</td><td>0.156</td><td>+0.000</td></tr><tr><td>lofo:Rpal</td><td>feature</td><td>Rpal</td><td>1.00</td><td>—</td><td>0.157</td><td>+0.001</td></tr><tr><td>lofo:Rput</td><td>feature</td><td>Rput</td><td>1.00</td><td>—</td><td>0.159</td><td>+0.003</td></tr><tr><td>lofo:Rthal</td><td>feature</td><td>Rthal</td><td>0.97</td><td>—</td><td>0.162</td><td>+0.006</td></tr></table>
+<h3>Matriz de confusão somada (config raw)</h3>
+<table><tr><th>Observada / Predita</th><th>ADHD_Pure</th><th>BD</th><th>Control</th><th>NA_Psychosis</th><th>Psychotic_Depression</th></tr><tr><td>ADHD_Pure</td><td>126</td><td>67</td><td>42</td><td>63</td><td>62</td></tr><tr><td>BD</td><td>113</td><td>75</td><td>47</td><td>75</td><td>50</td></tr><tr><td>Control</td><td>92</td><td>72</td><td>98</td><td>44</td><td>54</td></tr><tr><td>NA_Psychosis</td><td>88</td><td>71</td><td>40</td><td>86</td><td>75</td></tr><tr><td>Psychotic_Depression</td><td>104</td><td>55</td><td>60</td><td>76</td><td>65</td></tr></table>
+
+<h2>3. Contexto da literatura</h2>
+<p>literature-informed domain metadata; not clinical validation. A literatura motiva hipóteses e interpreta o relatório; ela não
+valida resultados sintéticos nem comprova causalidade.</p>
+<div class="card"><h3>Núcleo accumbens</h3><p><strong>Colunas:</strong> Laccumb, Raccumb · <strong>Sistema:</strong> basal_ganglia · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Recompensa e detecção de recompensa; Motivação e comportamento orientado por recompensa; Integração de circuitos ventrais do estriado</p><p><strong>Condições relacionadas:</strong> ADHD; Psychotic disorders</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK537141/">review</a> (functional, 2026-12): O estriado ventral, que inclui o núcleo accumbens, participa de funções límbicas de recompensa e aversão.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28219628/">meta-analysis</a> (structural, 2026-12): Em ADHD, uma meta-análise (ENIGMA) encontrou volume de accumbens menor que em controles, com efeito pequeno.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o accumbens foi menor que em controles (d=-0,25); não usar como equivalência para NA_Psychosis.</li></ul></div><div class="card"><h3>Amígdala</h3><p><strong>Colunas:</strong> Lamyg, Ramyg · <strong>Sistema:</strong> limbic · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Processamento emocional e saliência; Processamento de medo e respostas emocionais; Aprendizagem e memória emocional</p><p><strong>Condições relacionadas:</strong> ADHD; Bipolar disorder; Psychotic disorders</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK537102/">review</a> (functional, 2026-12): A amígdala integra o sistema límbico, responsável pelo controle de emoções e comportamento e pela formação de memória; compreende cerca de 13 núcleos agrupados em cinco grupos (basolateral, corticais, central, outros amígdaloides e amígdala estendida).</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538491/">review</a> (functional, 2026-12): A amígdala participa de respostas emocionais, medo, ansiedade, agressividade, memória e tomada de decisão.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28219628/">meta-analysis</a> (structural, 2026-12): Em ADHD, uma meta-análise (ENIGMA) encontrou volume amigdalino bilateral menor que em controles, com efeito pequeno.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/34038834/">meta-analysis</a> (structural, 2026-12): Em transtorno bipolar, uma meta-análise encontrou maior variabilidade de volume amigdalino em pacientes que em controles.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), a amígdala foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.</li></ul></div><div class="card"><h3>Núcleo caudado</h3><p><strong>Colunas:</strong> Lcaud, Rcaud · <strong>Sistema:</strong> basal_ganglia · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Controle e seleção de ações; Aprendizagem procedural e memória; Integração corticoestriatal</p><p><strong>Condições relacionadas:</strong> ADHD; Huntington disease; Parkinson disease; Dementia; Obsessive-compulsive disorder; Schizophrenia</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK557407/">review</a> (functional, 2026-12): O caudado atua no planejamento e na execução de movimentos, aprendizagem, memória, recompensa, motivação e emoção; recebe entrada do córtex, predominantemente do lobo frontal ipsilateral, e projeta para hipocampo, globo pálido e tálamo. O mesmo capítulo afirma que disfunção do caudado foi implicada em Huntington, Parkinson, várias formas de demência, ADHD, transtorno bipolar, transtorno obsessivo-compulsivo e esquizofrenia — afirmação de revisão, não achado volumétrico; não usar como equivalência para NA_Psychosis.</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK537141/">review</a> (functional, 2026-12): O caudado integra os circuitos corticoestriatais e participa de controle motor e funções executivas.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28219628/">meta-analysis</a> (structural, 2026-12): Em ADHD, uma meta-análise (ENIGMA) encontrou volume caudado menor que em controles, com efeito pequeno.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/38953592/">meta-analysis</a> (structural, 2026-12): Em Huntington (28 estudos de VBM; 1811 portadoras da mutação, 1150 pré-sintomáticas e 560 sintomáticas, e 969 controles), houve redução de substância cinzenta no caudado bilateral já nos pré-sintomáticos, e a atrofia do caudado apareceu associada a idade, ao comprimento médio das repetições CAG e à carga da doença.</li></ul></div><div class="card"><h3>Hipocampo</h3><p><strong>Colunas:</strong> Lhippo, Rhippo · <strong>Sistema:</strong> limbic · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Consolidação de memória declarativa; Memória espacial; Aprendizado e formação de memórias</p><p><strong>Condições relacionadas:</strong> ADHD; Bipolar disorder; Psychotic disorders</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK482171/">review</a> (functional, 2026-12): O hipocampo é frequentemente associado à consolidação de memória e à tomada de decisão; compreende giro denteado, hipocampo propriamente dito e subículo, com os subcampos CA1 a CA4.</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538491/">review</a> (functional, 2026-12): O hipocampo é importante para a consolidação de memória e para memória espacial.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28219628/">meta-analysis</a> (structural, 2026-12): Em ADHD, uma meta-análise (ENIGMA) encontrou volume hipocampal menor que em controles, com efeito pequeno.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/34038834/">meta-analysis</a> (structural, 2026-12): Em transtorno bipolar, uma meta-análise encontrou volume hipocampal menor e maior variabilidade que em controles.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26857596/">meta-analysis</a> (structural, 2026-12): Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,232; P=3,50e-7).</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o hipocampo foi menor que em controles (d=-0,46); não usar como equivalência para NA_Psychosis.</li></ul></div><div class="card"><h3>unresolved — provável globo pálido, pendente de verificação documental</h3><p><strong>Colunas:</strong> Lpal, Rpal · <strong>Sistema:</strong> basal_ganglia · <strong>mapping_status:</strong> unresolved</p><p><strong>Funções:</strong> </p><p><strong>Condições relacionadas:</strong> </p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o globo pálido foi maior que em controles (d=0,21), direção oposta às demais regiões; vale apenas se o mapeamento de Lpal/Rpal for confirmado.</li></ul></div><div class="card"><h3>Putâmen</h3><p><strong>Colunas:</strong> Lput, Rput · <strong>Sistema:</strong> basal_ganglia · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Controle motor; Aprendizagem e reforço; Integração de informações corticoestriatais</p><p><strong>Condições relacionadas:</strong> ADHD; Psychotic disorders</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK542170/">review</a> (functional, 2026-12): O putâmen participa de aprendizagem, controle motor, fala, recompensa, cognição e dependência.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28219628/">meta-analysis</a> (structural, 2026-12): Em ADHD, uma meta-análise (ENIGMA) encontrou volume putaminal menor que em controles, com efeito pequeno.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o abstract não inclui o putâmen entre as estruturas que diferenciaram pacientes de controles, mas relata que a ampliação de putâmen e globo pálido se associou positivamente à duração da doença; não usar como equivalência para NA_Psychosis.</li></ul></div><div class="card"><h3>Tálamo</h3><p><strong>Colunas:</strong> Lthal, Rthal · <strong>Sistema:</strong> thalamic · <strong>mapping_status:</strong> provisional</p><p><strong>Funções:</strong> Relé e processamento de informações sensoriais e motoras; Regulação de atenção, alerta e consciência; Mediação de redes corticais e subcorticais</p><p><strong>Condições relacionadas:</strong> Bipolar disorder; Psychotic disorders</p><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK542184/">review</a> (functional, 2026-12): O tálamo retransmite e processa sinais sensoriais e motores e participa de atenção e alerta.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26857596/">meta-analysis</a> (structural, 2026-12): Em transtorno bipolar (1710 pacientes, 2594 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,148; P=4,27e-3), junto com o hipocampo (d=-0,232) e ventrículos laterais aumentados; os autores recomendam cautela na interpretação.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26033243/">meta-analysis</a> (structural, 2026-12): Em esquizofrenia (2028 pacientes, 2540 controles; ENIGMA), o tálamo foi menor que em controles (d=-0,31); não usar como equivalência para NA_Psychosis.</li></ul></div>
+
+<h2>4. Conclusão permitida</h2>
+<p>Os resultados descrevem o comportamento do método sobre dados sintéticos do cenário
+<strong>weak</strong>. Nenhuma região marcada como estável é biomarcador,
+evidência clínica ou relação causal. Regiões com <code>mapping_status: unresolved</code>
+permanecem fora de qualquer afirmação de estabilidade. As categorias diagnósticas são mantidas
+literalmente e <code>NA_Psychosis</code> não é reinterpretada como esquizofrenia.</p>
+
+<h2>Manifesto</h2>
+<pre>{
+  &quot;spec_version&quot;: &quot;1.0&quot;,
+  &quot;scenario&quot;: &quot;weak&quot;,
+  &quot;planted_effects&quot;: [
     {
-      &quot;max_depth&quot;: 2,
-      &quot;validation_macro_f1&quot;: 0.3477674037674038
+      &quot;region&quot;: &quot;hippocampus&quot;,
+      &quot;columns&quot;: [
+        &quot;Lhippo&quot;,
+        &quot;Rhippo&quot;
+      ],
+      &quot;class&quot;: &quot;NA_Psychosis&quot;,
+      &quot;relative_effect&quot;: -0.08,
+      &quot;mechanism&quot;: &quot;direct&quot;
     },
     {
-      &quot;max_depth&quot;: 3,
-      &quot;validation_macro_f1&quot;: 0.4597231968810916
+      &quot;region&quot;: &quot;hippocampus&quot;,
+      &quot;columns&quot;: [
+        &quot;Lhippo&quot;,
+        &quot;Rhippo&quot;
+      ],
+      &quot;class&quot;: &quot;Psychotic_Depression&quot;,
+      &quot;relative_effect&quot;: -0.05,
+      &quot;mechanism&quot;: &quot;direct&quot;
     },
     {
-      &quot;max_depth&quot;: 5,
-      &quot;validation_macro_f1&quot;: 0.5436285313564416
+      &quot;region&quot;: &quot;hippocampus&quot;,
+      &quot;columns&quot;: [
+        &quot;Lhippo&quot;,
+        &quot;Rhippo&quot;
+      ],
+      &quot;class&quot;: &quot;BD&quot;,
+      &quot;relative_effect&quot;: -0.04,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;hippocampus&quot;,
+      &quot;columns&quot;: [
+        &quot;Lhippo&quot;,
+        &quot;Rhippo&quot;
+      ],
+      &quot;class&quot;: &quot;ADHD_Pure&quot;,
+      &quot;relative_effect&quot;: -0.03,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;amygdala&quot;,
+      &quot;columns&quot;: [
+        &quot;Lamyg&quot;,
+        &quot;Ramyg&quot;
+      ],
+      &quot;class&quot;: &quot;NA_Psychosis&quot;,
+      &quot;relative_effect&quot;: -0.05,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;amygdala&quot;,
+      &quot;columns&quot;: [
+        &quot;Lamyg&quot;,
+        &quot;Ramyg&quot;
+      ],
+      &quot;class&quot;: &quot;BD&quot;,
+      &quot;relative_effect&quot;: -0.04,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;caudate&quot;,
+      &quot;columns&quot;: [
+        &quot;Lcaud&quot;,
+        &quot;Rcaud&quot;
+      ],
+      &quot;class&quot;: &quot;ADHD_Pure&quot;,
+      &quot;relative_effect&quot;: -0.06,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;caudate&quot;,
+      &quot;columns&quot;: [
+        &quot;Lcaud&quot;,
+        &quot;Rcaud&quot;
+      ],
+      &quot;class&quot;: &quot;NA_Psychosis&quot;,
+      &quot;relative_effect&quot;: 0.02,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;putamen&quot;,
+      &quot;columns&quot;: [
+        &quot;Lput&quot;,
+        &quot;Rput&quot;
+      ],
+      &quot;class&quot;: &quot;NA_Psychosis&quot;,
+      &quot;relative_effect&quot;: 0.03,
+      &quot;mechanism&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;region&quot;: &quot;putamen&quot;,
+      &quot;columns&quot;: [
+        &quot;Lput&quot;,
+        &quot;Rput&quot;
+      ],
+      &quot;class&quot;: &quot;ADHD_Pure&quot;,
+      &quot;relative_effect&quot;: -0.03,
+      &quot;mechanism&quot;: &quot;direct&quot;
     }
   ],
-  &quot;selected_max_depth&quot;: 5,
-  &quot;final_fit_n&quot;: 240,
-  &quot;missing_values&quot;: {
-    &quot;Laccumb&quot;: 0,
-    &quot;Lamyg&quot;: 0,
-    &quot;Lcaud&quot;: 0,
-    &quot;Lhippo&quot;: 0,
-    &quot;Lpal&quot;: 0,
-    &quot;Lput&quot;: 0,
-    &quot;Lthal&quot;: 0,
-    &quot;Ramyg&quot;: 0,
-    &quot;Raccumb&quot;: 0,
-    &quot;Rcaud&quot;: 0,
-    &quot;Rhippo&quot;: 0,
-    &quot;Rpal&quot;: 0,
-    &quot;Rput&quot;: 0,
-    &quot;Rthal&quot;: 0
-  }
-}</pre>
-<h2>Limitações</h2><p>Uma divisão amostral, sem intervalo de confiança ou validação externa. Idade, sexo, volume intracraniano, centro e equipamento não são controlados neste protótipo. Não utilizar para decisões clínicas individuais. As categorias não são reinterpretadas automaticamente.</p>
-<h2>Manifesto</h2><pre>{
-  &quot;project&quot;: &quot;NeuroVolumes&quot;,
+  &quot;planted_effects_source&quot;: &quot;metadados do gerador&quot;,
+  &quot;generator_disclaimer&quot;: &quot;Efeitos plantados didáticos; não são achados clínicos.&quot;,
   &quot;data_kind&quot;: &quot;synthetic&quot;,
-  &quot;seed&quot;: 42,
+  &quot;seed_base&quot;: 42,
+  &quot;repetitions&quot;: 30,
+  &quot;seeds&quot;: [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  &quot;thresholds&quot;: {
+    &quot;selection_frequency&quot;: 0.6,
+    &quot;win_rate&quot;: 0.8,
+    &quot;delta_macro_f1&quot;: 0.02
+  },
   &quot;schema&quot;: [
     &quot;ID_ESNA&quot;,
     &quot;ICV&quot;,
@@ -115,58 +229,914 @@ th{background:#edf4f7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background
     &quot;NA_Psychosis&quot;,
     &quot;Psychotic_Depression&quot;
   ],
-  &quot;synthetic_method&quot;: &quot;Independent arbitrary distributions; no fitting to patient values&quot;,
-  &quot;input_sha256&quot;: &quot;d43ecddf35c0f3b262c1de0a92871dace9fd34f352c849994c06337215725d71&quot;,
-  &quot;python&quot;: &quot;3.12.10&quot;,
-  &quot;versions&quot;: {
-    &quot;scikit-learn&quot;: &quot;1.9.1&quot;,
-    &quot;numpy&quot;: &quot;2.5.5&quot;,
-    &quot;scipy&quot;: &quot;1.18.1&quot;
+  &quot;partitions&quot;: {
+    &quot;scheme&quot;: &quot;stratified 60/20/20; final fit train+validation&quot;,
+    &quot;per_repetition&quot;: [
+      {
+        &quot;seed&quot;: 42,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 43,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 44,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 45,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 46,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 47,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 48,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 49,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 50,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 51,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 52,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 53,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 54,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 55,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 56,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 57,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 58,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 59,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 60,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 61,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 62,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 63,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 64,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 65,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;BD&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 66,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 67,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 68,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Control&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 69,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;BD&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;BD&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 70,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;Control&quot;: 36,
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12
+          }
+        }
+      },
+      {
+        &quot;seed&quot;: 71,
+        &quot;train&quot;: 180,
+        &quot;validation&quot;: 60,
+        &quot;test&quot;: 60,
+        &quot;classes&quot;: {
+          &quot;train&quot;: {
+            &quot;BD&quot;: 36,
+            &quot;NA_Psychosis&quot;: 36,
+            &quot;Control&quot;: 36,
+            &quot;Psychotic_Depression&quot;: 36,
+            &quot;ADHD_Pure&quot;: 36
+          },
+          &quot;validation&quot;: {
+            &quot;BD&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12
+          },
+          &quot;test&quot;: {
+            &quot;Psychotic_Depression&quot;: 12,
+            &quot;Control&quot;: 12,
+            &quot;ADHD_Pure&quot;: 12,
+            &quot;NA_Psychosis&quot;: 12,
+            &quot;BD&quot;: 12
+          }
+        }
+      }
+    ]
   },
-  &quot;split&quot;: &quot;stratified 60/20/20; final fit train+validation&quot;,
   &quot;parameters&quot;: {
     &quot;candidate_depths&quot;: [
       2,
       3,
       5
     ],
-    &quot;selected_max_depth&quot;: 5,
     &quot;min_samples_leaf&quot;: 3,
     &quot;class_weight&quot;: &quot;balanced&quot;,
     &quot;criterion&quot;: &quot;gini&quot;,
     &quot;imputation&quot;: &quot;median&quot;,
-    &quot;selection_metric&quot;: &quot;macro_f1&quot;
+    &quot;selection_metric&quot;: &quot;macro_f1&quot;,
+    &quot;split&quot;: &quot;stratified 60/20/20; final fit train+validation&quot;,
+    &quot;baseline&quot;: &quot;DummyClassifier(strategy=\&quot;most_frequent\&quot;)&quot;,
+    &quot;configs&quot;: [
+      &quot;raw&quot;,
+      &quot;icv_norm&quot;,
+      &quot;asymmetry&quot;,
+      &quot;systems&quot;
+    ]
   },
-  &quot;partitions&quot;: {
-    &quot;train&quot;: {
-      &quot;n&quot;: 180,
-      &quot;classes&quot;: {
-        &quot;ADHD_Pure&quot;: 36,
-        &quot;BD&quot;: 36,
-        &quot;Control&quot;: 36,
-        &quot;Psychotic_Depression&quot;: 36,
-        &quot;NA_Psychosis&quot;: 36
-      }
-    },
-    &quot;validation&quot;: {
-      &quot;n&quot;: 60,
-      &quot;classes&quot;: {
-        &quot;BD&quot;: 12,
-        &quot;Psychotic_Depression&quot;: 12,
-        &quot;NA_Psychosis&quot;: 12,
-        &quot;Control&quot;: 12,
-        &quot;ADHD_Pure&quot;: 12
-      }
-    },
-    &quot;test&quot;: {
-      &quot;n&quot;: 60,
-      &quot;classes&quot;: {
-        &quot;BD&quot;: 12,
-        &quot;NA_Psychosis&quot;: 12,
-        &quot;Psychotic_Depression&quot;: 12,
-        &quot;Control&quot;: 12,
-        &quot;ADHD_Pure&quot;: 12
-      }
-    }
-  }
-}</pre></html>
+  &quot;input_sha256&quot;: &quot;f69a6d4961b9a9795e393161105d999b6bf546d403d252d0355262c612bbfe3b&quot;,
+  &quot;python&quot;: &quot;3.14.9&quot;,
+  &quot;versions&quot;: {
+    &quot;scikit-learn&quot;: &quot;1.9.1&quot;,
+    &quot;numpy&quot;: &quot;2.5.5&quot;,
+    &quot;scipy&quot;: &quot;1.18.1&quot;,
+    &quot;PyYAML&quot;: &quot;6.0.4&quot;
+  },
+  &quot;knowledge&quot;: {
+    &quot;schema_version&quot;: 2,
+    &quot;project&quot;: &quot;NeuroAtlas Robust&quot;,
+    &quot;scope&quot;: &quot;literature-informed domain metadata; not clinical validation&quot;
+  },
+  &quot;timestamp&quot;: &quot;2026-12-08T14:01:24.486148+00:00&quot;
+}</pre>
+</html>

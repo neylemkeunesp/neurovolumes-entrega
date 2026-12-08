@@ -1,7 +1,150 @@
 {
-  "project": "NeuroVolumes",
+  "spec_version": "1.0",
+  "scenario": "weak",
+  "planted_effects": [
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.08,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "Psychotic_Depression",
+      "relative_effect": -0.05,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "BD",
+      "relative_effect": -0.04,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "amygdala",
+      "columns": [
+        "Lamyg",
+        "Ramyg"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.05,
+      "mechanism": "direct"
+    },
+    {
+      "region": "amygdala",
+      "columns": [
+        "Lamyg",
+        "Ramyg"
+      ],
+      "class": "BD",
+      "relative_effect": -0.04,
+      "mechanism": "direct"
+    },
+    {
+      "region": "caudate",
+      "columns": [
+        "Lcaud",
+        "Rcaud"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.06,
+      "mechanism": "direct"
+    },
+    {
+      "region": "caudate",
+      "columns": [
+        "Lcaud",
+        "Rcaud"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": 0.02,
+      "mechanism": "direct"
+    },
+    {
+      "region": "putamen",
+      "columns": [
+        "Lput",
+        "Rput"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": 0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "putamen",
+      "columns": [
+        "Lput",
+        "Rput"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    }
+  ],
+  "planted_effects_source": "metadados do gerador",
+  "generator_disclaimer": "Efeitos plantados didáticos; não são achados clínicos.",
   "data_kind": "synthetic",
-  "seed": 42,
+  "seed_base": 42,
+  "repetitions": 30,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "thresholds": {
+    "selection_frequency": 0.6,
+    "win_rate": 0.8,
+    "delta_macro_f1": 0.02
+  },
   "schema": [
     "ID_ESNA",
     "ICV",
@@ -33,58 +176,913 @@
     "NA_Psychosis",
     "Psychotic_Depression"
   ],
-  "synthetic_method": "Independent arbitrary distributions; no fitting to patient values",
-  "input_sha256": "d43ecddf35c0f3b262c1de0a92871dace9fd34f352c849994c06337215725d71",
-  "python": "3.12.10",
-  "versions": {
-    "scikit-learn": "1.9.1",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1"
+  "partitions": {
+    "scheme": "stratified 60/20/20; final fit train+validation",
+    "per_repetition": [
+      {
+        "seed": 42,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "BD": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "NA_Psychosis": 36
+          },
+          "validation": {
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          },
+          "test": {
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Psychotic_Depression": 36,
+            "Control": 36,
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "BD": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "BD": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "Control": 12
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12
+          },
+          "test": {
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "Control": 36,
+            "ADHD_Pure": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "BD": 12
+          },
+          "test": {
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Control": 12,
+            "NA_Psychosis": 12
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36,
+            "Control": 36
+          },
+          "validation": {
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Control": 36,
+            "BD": 36,
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12
+          },
+          "test": {
+            "Control": 12,
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Psychotic_Depression": 36,
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "BD": 36,
+            "ADHD_Pure": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 53,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "Psychotic_Depression": 36,
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "Control": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "Control": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "BD": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 54,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36
+          },
+          "validation": {
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 55,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36,
+            "NA_Psychosis": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12
+          },
+          "test": {
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12
+          }
+        }
+      },
+      {
+        "seed": 56,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Psychotic_Depression": 36,
+            "Control": 36,
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "Control": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "Control": 12
+          }
+        }
+      },
+      {
+        "seed": 57,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36,
+            "Control": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "BD": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 58,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36,
+            "BD": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "ADHD_Pure": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 59,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "Control": 36,
+            "BD": 36
+          },
+          "validation": {
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Control": 12
+          },
+          "test": {
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12,
+            "Control": 12
+          }
+        }
+      },
+      {
+        "seed": 60,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          },
+          "test": {
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12
+          }
+        }
+      },
+      {
+        "seed": 61,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "BD": 36,
+            "Control": 36,
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 62,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "BD": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "NA_Psychosis": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12
+          },
+          "test": {
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 63,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "BD": 36,
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12
+          }
+        }
+      },
+      {
+        "seed": 64,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12
+          }
+        }
+      },
+      {
+        "seed": 65,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "BD": 36,
+            "Control": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "Control": 12,
+            "ADHD_Pure": 12
+          },
+          "test": {
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "BD": 12,
+            "ADHD_Pure": 12
+          }
+        }
+      },
+      {
+        "seed": 66,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "ADHD_Pure": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "BD": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "BD": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "NA_Psychosis": 12
+          }
+        }
+      },
+      {
+        "seed": 67,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36,
+            "ADHD_Pure": 36,
+            "Control": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "BD": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12
+          }
+        }
+      },
+      {
+        "seed": 68,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "BD": 36,
+            "ADHD_Pure": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36
+          },
+          "validation": {
+            "NA_Psychosis": 12,
+            "BD": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "Control": 12
+          },
+          "test": {
+            "Control": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 69,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "NA_Psychosis": 36,
+            "ADHD_Pure": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "BD": 36
+          },
+          "validation": {
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "ADHD_Pure": 12,
+            "BD": 12
+          },
+          "test": {
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "NA_Psychosis": 12,
+            "BD": 12
+          }
+        }
+      },
+      {
+        "seed": 70,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "Control": 36,
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "ADHD_Pure": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "Control": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12,
+            "Psychotic_Depression": 12,
+            "BD": 12,
+            "Control": 12
+          }
+        }
+      },
+      {
+        "seed": 71,
+        "train": 180,
+        "validation": 60,
+        "test": 60,
+        "classes": {
+          "train": {
+            "BD": 36,
+            "NA_Psychosis": 36,
+            "Control": 36,
+            "Psychotic_Depression": 36,
+            "ADHD_Pure": 36
+          },
+          "validation": {
+            "BD": 12,
+            "Control": 12,
+            "Psychotic_Depression": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12
+          },
+          "test": {
+            "Psychotic_Depression": 12,
+            "Control": 12,
+            "ADHD_Pure": 12,
+            "NA_Psychosis": 12,
+            "BD": 12
+          }
+        }
+      }
+    ]
   },
-  "split": "stratified 60/20/20; final fit train+validation",
   "parameters": {
     "candidate_depths": [
       2,
       3,
       5
     ],
-    "selected_max_depth": 5,
     "min_samples_leaf": 3,
     "class_weight": "balanced",
     "criterion": "gini",
     "imputation": "median",
-    "selection_metric": "macro_f1"
+    "selection_metric": "macro_f1",
+    "split": "stratified 60/20/20; final fit train+validation",
+    "baseline": "DummyClassifier(strategy=\"most_frequent\")",
+    "configs": [
+      "raw",
+      "icv_norm",
+      "asymmetry",
+      "systems"
+    ]
   },
-  "partitions": {
-    "train": {
-      "n": 180,
-      "classes": {
-        "ADHD_Pure": 36,
-        "BD": 36,
-        "Control": 36,
-        "Psychotic_Depression": 36,
-        "NA_Psychosis": 36
-      }
-    },
-    "validation": {
-      "n": 60,
-      "classes": {
-        "BD": 12,
-        "Psychotic_Depression": 12,
-        "NA_Psychosis": 12,
-        "Control": 12,
-        "ADHD_Pure": 12
-      }
-    },
-    "test": {
-      "n": 60,
-      "classes": {
-        "BD": 12,
-        "NA_Psychosis": 12,
-        "Psychotic_Depression": 12,
-        "Control": 12,
-        "ADHD_Pure": 12
-      }
-    }
-  }
+  "input_sha256": "f69a6d4961b9a9795e393161105d999b6bf546d403d252d0355262c612bbfe3b",
+  "python": "3.14.9",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "PyYAML": "6.0.4"
+  },
+  "knowledge": {
+    "schema_version": 2,
+    "project": "NeuroAtlas Robust",
+    "scope": "literature-informed domain metadata; not clinical validation"
+  },
+  "timestamp": "2026-12-08T14:01:24.486148+00:00"
 }

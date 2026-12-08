@@ -60,30 +60,33 @@ def test_missing_imputation_uses_training_only():
 
 
 def test_full_run_reproducible(dataset, tmp_path):
-    a = run(dataset, tmp_path / 'a', 'synthetic')
-    b = run(dataset, tmp_path / 'b', 'synthetic')
+    a = run(dataset, tmp_path / 'a', 'synthetic', repetitions=3)
+    b = run(dataset, tmp_path / 'b', 'synthetic', repetitions=3)
     assert a == b
-    assert sum(map(sum, a['tree']['confusion_matrix'])) == a['partitions']['test']['n']
+    raw = a['configs']['raw']
+    assert len(raw['results']) == 3
+    assert sum(map(sum, raw['results'][0]['tree']['confusion_matrix'])) == \
+        raw['results'][0]['partitions']['test']['n']
     assert set(a['features']) == set(FEATURES)
     assert not set(a['features']) & {'ID_ESNA', 'Diagnosis_Main', 'Age', 'ICV'}
-    assert 0 <= a['tree']['macro_f1'] <= 1
+    assert 0 <= raw['summaries']['tree']['macro_f1']['median'] <= 1
     manifest = json.loads((tmp_path / 'a' / 'manifest.yaml').read_text(encoding='utf-8'))
     assert manifest['data_kind'] == 'synthetic'
     assert len(manifest['input_sha256']) == 64
     assert 'DADOS SINTÉTICOS' in (tmp_path / 'a' / 'report.html').read_text(encoding='utf-8')
     with pytest.raises(ValueError, match='já existe'):
-        run(dataset, tmp_path / 'a', 'synthetic')
+        run(dataset, tmp_path / 'a', 'synthetic', repetitions=3)
 
 
 def test_empty_feature_rejected(dataset, tmp_path):
     rewrite(dataset, lambda rows: [row.__setitem__(2, '') for row in rows[1:]])
     with pytest.raises(ValueError, match='sem valores observados'):
-        run(dataset, tmp_path / 'out', 'synthetic')
+        run(dataset, tmp_path / 'out', 'synthetic', repetitions=3)
 
 
 def test_missing_values_allowed(dataset, tmp_path):
     rewrite(dataset, lambda rows: rows[1].__setitem__(2, ''))
-    result = run(dataset, tmp_path / 'out', 'synthetic')
+    result = run(dataset, tmp_path / 'out', 'synthetic', repetitions=3)
     assert result['missing_values']['Laccumb'] == 1
 
 

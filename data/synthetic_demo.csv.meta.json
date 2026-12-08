@@ -1,0 +1,113 @@
+{
+  "generator": "neurovolumes.synthetic",
+  "data_kind": "synthetic",
+  "scenario": "weak",
+  "seed": 42,
+  "per_class": 60,
+  "n_participants": 300,
+  "missing_vol": 0.0,
+  "missing_demo": 0.0,
+  "planted_effects": [
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.08,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "Psychotic_Depression",
+      "relative_effect": -0.05,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "BD",
+      "relative_effect": -0.04,
+      "mechanism": "direct"
+    },
+    {
+      "region": "hippocampus",
+      "columns": [
+        "Lhippo",
+        "Rhippo"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "amygdala",
+      "columns": [
+        "Lamyg",
+        "Ramyg"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": -0.05,
+      "mechanism": "direct"
+    },
+    {
+      "region": "amygdala",
+      "columns": [
+        "Lamyg",
+        "Ramyg"
+      ],
+      "class": "BD",
+      "relative_effect": -0.04,
+      "mechanism": "direct"
+    },
+    {
+      "region": "caudate",
+      "columns": [
+        "Lcaud",
+        "Rcaud"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.06,
+      "mechanism": "direct"
+    },
+    {
+      "region": "caudate",
+      "columns": [
+        "Lcaud",
+        "Rcaud"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": 0.02,
+      "mechanism": "direct"
+    },
+    {
+      "region": "putamen",
+      "columns": [
+        "Lput",
+        "Rput"
+      ],
+      "class": "NA_Psychosis",
+      "relative_effect": 0.03,
+      "mechanism": "direct"
+    },
+    {
+      "region": "putamen",
+      "columns": [
+        "Lput",
+        "Rput"
+      ],
+      "class": "ADHD_Pure",
+      "relative_effect": -0.03,
+      "mechanism": "direct"
+    }
+  ],
+  "disclaimer": "Efeitos plantados didáticos; não são achados clínicos."
+}

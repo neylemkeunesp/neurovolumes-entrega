@@ -1,0 +1,6 @@
+config,observed,ADHD_Pure,BD,Control,NA_Psychosis,Psychotic_Depression
+raw,ADHD_Pure,114,38,67,69,72
+raw,BD,97,61,63,82,57
+raw,Control,113,53,108,50,36
+raw,NA_Psychosis,81,61,51,97,70
+raw,Psychotic_Depression,113,39,65,86,57
