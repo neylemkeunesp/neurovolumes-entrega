@@ -34,7 +34,7 @@ O método em três movimentos: **repetir** partições estratificadas, **compara
 
 ### 9.2 Baseline
 
-`DummyClassifier(strategy="most_frequent")`, ajustado na mesma partição de treino do modelo correspondente.
+`DummyClassifier(strategy="uniform", random_state=seed_r)`, ajustado na mesma partição de treino do modelo correspondente.
 
 ## Ablação (spec §10.3)
 

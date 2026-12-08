@@ -13,36 +13,31 @@ leave-one-region-out e leave-one-feature-out; variáveis derivadas de §6; os se
 
 ## Execução dos três cenários
 Comandos de §14, 30 repetições, 300 participantes por base, ausências MCAR de 5% nos volumes e
-3% nas demográficas, semente base 42.
+3% nas demográficas, semente base 42. Baseline de chance, conforme §9.2 e §16.1.
 
-| Cenário | macro-F1 mediana | acurácia mediana | vitórias sobre o baseline | regiões marcadas estáveis |
-|---|---|---|---|---|
-| `null` | 0,216 | 0,233 | 1,00 | tálamo |
-| `weak` | 0,223 | 0,258 | 1,00 | amígdala, caudado, hipocampo |
-| `confounded` | 0,201 | 0,250 | 1,00 | nenhuma |
+| Cenário | macro-F1 da árvore | baseline de chance | Δ mediano | vitórias | LORO mínimo | regiões estáveis |
+|---|---|---|---|---|---|---|
+| `null` | 0,216 | 0,212 | +0,003 | 0,40 | 0,30 | nenhuma |
+| `weak` | 0,223 | 0,212 | +0,011 | 0,40 | 0,30 | nenhuma |
+| `confounded` | 0,201 | 0,212 | −0,004 | 0,30 | 0,27 | nenhuma |
 
-A base de referência `data/synthetic_demo.csv` (cenário `weak`, sem ausências) produz macro-F1
-mediana 0,223 e está em `examples/demo/` com os seis artefatos.
+A base de referência `data/synthetic_demo.csv` (cenário `weak`, sem ausências) está em
+`examples/demo/` com os seis artefatos; os três cenários estão em `examples/{null,weak,confounded}/`.
 
-## Achado: o cenário nulo não funciona como controle negativo
+## Leitura dos resultados
 
-O cenário `null` não planta nenhum efeito de classe, mas o pipeline marca o **tálamo como
-estável** (`Rthal` selecionado em 100% das repetições). A causa é dupla e mensurável:
+O cenário `null` deixou de marcar qualquer região como estável, que era o objetivo da mudança de
+baseline registrada em §16.1: com o classificador majoritário, o `null` marcava o tálamo.
 
-1. **O critério de vitória sobre o baseline é satisfeito por acaso.** Nas mesmas partições do
-   cenário `null`, um `DummyClassifier(strategy="stratified")` obtém macro-F1 0,195 e um
-   `DummyClassifier(strategy="uniform")` obtém 0,212, contra 0,067 do baseline majoritário
-   especificado em §9.2. A árvore do pipeline obtém 0,216 — ou seja, o nível de um preditor
-   aleatório. Como macro-F1 pune o preditor que responde sempre a mesma classe, qualquer
-   preditor que espalhe suas respostas vence o baseline majoritário por mais de 0,02.
-2. **A frequência de seleção pode ser alta sem sinal.** Os 14 volumes compartilham o fator de
-   tamanho do gerador (correlação média fora da diagonal 0,293), então a árvore gulosa escolhe
-   repetidamente a mesma variável mesmo sem diferença entre classes.
+Nenhum cenário marca região estável, inclusive o `weak`, onde há efeitos plantados. A macro-F1 da
+árvore no `weak` (0,223) está 0,007 acima da do `null` (0,216): os efeitos plantados de 3% a 8%,
+com ruído de 12% e 60 participantes por classe, não são detectáveis de forma reproduzível nesta
+amostra. Isso é um resultado honesto do método, não um defeito de implementação, e está
+registrado como pendência em §16.2.
 
-Consequência: os limiares de §9.3, como especificados, não distinguem sinal de ruído. O cenário
-`confounded`, por contraste, não marca nenhuma região como estável — o comportamento correto.
-A correção depende de decisão do responsável sobre §9.2 e §9.3 e está registrada em
-docs/specs/project_spec.md, seção de pendências.
+A frequência de seleção continua alta sem sinal: `Rthal` tem frequência 1,00 no `null`, porque os
+14 volumes compartilham o fator de tamanho do gerador (correlação média 0,293). Os rótulos
+`partially_stable` dos três cenários não correspondem às regiões plantadas. Pendência em §16.3.
 
 ## Limites
 Não houve análise de pacientes, validação externa, revisão clínica ou medição percentual de

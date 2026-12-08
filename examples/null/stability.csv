@@ -5,14 +5,14 @@ raw,Lcaud,caudate,provisional,0.8667,26,3.0,2.0,7.0,1.0,13.5,3.7230255895212276,
 raw,Lhippo,hippocampus,provisional,0.5333,16,9.75,8.0,10.875,2.0,13.5,2.8927177691496317,True,partially_stable,False
 raw,Lpal,pallidum,unresolved,0.4667,14,9.0,5.25,10.5,1.0,13.5,3.407395607731249,True,unresolved,False
 raw,Lput,putamen,provisional,0.5,15,9.25,5.0,11.0,2.0,13.5,3.7225624594313818,True,not_stable,False
-raw,Lthal,thalamus,provisional,0.7,21,7.0,2.25,10.0,1.0,13.0,3.913027166938073,True,stable,True
+raw,Lthal,thalamus,provisional,0.7,21,7.0,2.25,10.0,1.0,13.0,3.913027166938073,True,not_stable,False
 raw,Ramyg,amygdala,provisional,0.4667,14,10.0,8.5,11.375,2.0,13.0,2.840845349337161,True,not_stable,False
 raw,Raccumb,nucleus_accumbens,provisional,0.5,15,9.25,6.25,10.5,1.0,13.5,3.376771565696524,True,partially_stable,False
 raw,Rcaud,caudate,provisional,0.5333,16,9.0,6.0,10.5,1.0,14.0,3.1406218726752884,True,partially_stable,False
 raw,Rhippo,hippocampus,provisional,0.6667,20,8.25,4.25,10.0,1.0,12.5,3.4057085275626044,True,partially_stable,False
 raw,Rpal,pallidum,unresolved,0.6,18,8.75,4.25,10.0,1.0,14.0,3.5397577681913863,True,unresolved,False
 raw,Rput,putamen,provisional,0.5,15,10.0,8.125,10.875,3.0,14.0,2.8981266243962636,True,not_stable,False
-raw,Rthal,thalamus,provisional,1.0,30,1.0,1.0,3.0,1.0,7.0,1.6801751413906607,True,stable,True
+raw,Rthal,thalamus,provisional,1.0,30,1.0,1.0,3.0,1.0,7.0,1.6801751413906607,True,not_stable,False
 icv_norm,Laccumb,nucleus_accumbens,provisional,0.5,15,9.0,7.25,10.5,1.0,13.0,3.187800019687126,False,,
 icv_norm,Lamyg,amygdala,provisional,0.3,9,10.25,9.0,11.375,3.0,12.5,2.4555824273420885,False,,
 icv_norm,Lcaud,caudate,provisional,0.7333,22,5.5,3.0,8.875,1.0,12.5,3.4603252122759565,False,,

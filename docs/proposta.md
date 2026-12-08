@@ -19,7 +19,7 @@ A entrada principal será um CSV sintético com 22 colunas e os nomes originais 
 O projeto combinará dois componentes:
 
 1. **Laboratório reproduzível de análise assistida por IA:** especificação, geração de dados, validação, preprocessamento, modelagem, relatório, testes e documentação serão desenvolvidos com apoio de agentes de IA sob regras explícitas de escopo e proteção de dados.
-2. **Auditoria de robustez:** em vez de apresentar apenas a melhor árvore, o pipeline repetirá partições estratificadas e registrará a distribuição das métricas, a comparação com um classificador majoritário, a frequência de seleção das variáveis, a variabilidade dos rankings e os efeitos de ablação de regiões e variáveis.
+2. **Auditoria de robustez:** em vez de apresentar apenas a melhor árvore, o pipeline repetirá partições estratificadas e registrará a distribuição das métricas, a comparação com um preditor de chance, a frequência de seleção das variáveis, a variabilidade dos rankings e os efeitos de ablação de regiões e variáveis.
 
 Uma variável será discutida como sinal estável somente quando houver evidência convergente de seleção repetida, desempenho acima do baseline, persistência sob ablação e compatibilidade com uma hipótese neuroanatômica previamente registrada.
 

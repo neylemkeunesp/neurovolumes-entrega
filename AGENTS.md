@@ -26,7 +26,7 @@ Leia `docs/proposta.md` e `docs/specs/project_spec.md` antes de alterar o projet
 - Particione participantes por repetição, estratificando por classe. Nunca reutilize um participante entre partições da mesma repetição.
 - Selecione a profundidade na validação; reajuste o modelo escolhido em treino+validação e avalie no teste da repetição.
 - Considere selecionada apenas a variável que aparece como nó de divisão na árvore final da repetição (reajustada em treino+validação); a árvore usada para escolher a profundidade não conta.
-- Compare o modelo com `DummyClassifier(strategy="most_frequent")` em todas as repetições.
+- Compare o modelo com `DummyClassifier(strategy="uniform", random_state=seed_r)` em todas as repetições.
 - Não apresente a melhor partição ou a melhor árvore como achado principal. Reporte distribuição, dispersão e estabilidade.
 - Trate frequência de seleção e importance como propriedades do modelo, nunca como causalidade ou biomarcador.
 

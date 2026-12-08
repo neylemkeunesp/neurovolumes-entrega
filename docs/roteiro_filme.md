@@ -57,7 +57,7 @@ cenários — nulo, sinal fraco e confundido — e as trinta partições estrati
 
 **Fala:** "Antes do código vem a especificação. Ela define o que significa estável: a variável
 precisa aparecer na árvore final em pelo menos sessenta por cento das trinta repetições; o modelo
-precisa vencer o classificador majoritário em oitenta por cento delas, com diferença de macro-F1
+precisa vencer um preditor de chance em oitenta por cento delas, com diferença de macro-F1
 de pelo menos zero vírgula zero dois; e o sinal não pode depender de uma única região. Os limiares
 são fixados antes de ver os resultados. São três cenários: nulo, sinal fraco e confundido, com a
 verdade do simulador registrada no manifesto."

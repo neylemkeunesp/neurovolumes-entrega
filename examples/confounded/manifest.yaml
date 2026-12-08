@@ -1213,7 +1213,7 @@
     "imputation": "median",
     "selection_metric": "macro_f1",
     "split": "stratified 60/20/20; final fit train+validation",
-    "baseline": "DummyClassifier(strategy=\"most_frequent\")",
+    "baseline": "DummyClassifier(strategy=\"uniform\", random_state=seed_r)",
     "configs": [
       "raw",
       "icv_norm",
@@ -1234,5 +1234,5 @@
     "project": "NeuroAtlas Robust",
     "scope": "literature-informed domain metadata; not clinical validation"
   },
-  "timestamp": "2026-12-08T14:01:55.288734+00:00"
+  "timestamp": "2026-12-08T17:50:26.784127+00:00"
 }

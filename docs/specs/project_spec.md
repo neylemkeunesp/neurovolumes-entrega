@@ -15,7 +15,7 @@ Quais sinais entre volumes bilaterais de regiões subcorticais permanecem estáv
 1. O sinal permanece acima do baseline quando uma região é removida do conjunto de preditores (leave-one-region-out)?
 2. A assimetria relativa acrescenta informação estável além dos volumes bilaterais?
 3. A estabilidade da seleção depende da profundidade ou do modelo?
-4. O desempenho supera de modo reproduzível o classificador majoritário?
+4. O desempenho supera de modo reproduzível um preditor de chance?
 5. As variáveis demográficas são preditores ou apenas confundidores?
 
 ## 3. Escopo e fora de escopo
@@ -27,7 +27,7 @@ Quais sinais entre volumes bilaterais de regiões subcorticais permanecem estáv
 - volumes regionais bilaterais como preditores primários;
 - variáveis derivadas justificadas pela neuroanatomia;
 - partições estratificadas repetidas;
-- árvores de decisão e baseline majoritário;
+- árvores de decisão e baseline de chance;
 - métricas de desempenho, estabilidade e ablação;
 - base de conhecimento neuroanatômico e literatura de contexto;
 - relatório HTML e saídas estruturadas;
@@ -171,7 +171,10 @@ O manifesto deverá conter o nome do cenário, seed, parâmetros plantados e a d
 
 ### 9.2 Baseline
 
-`DummyClassifier(strategy="most_frequent")`, ajustado na mesma partição de treino do modelo correspondente.
+`DummyClassifier(strategy="uniform", random_state=seed_r)`, ajustado na mesma partição de treino do
+modelo correspondente. É um preditor de chance: não usa os volumes e sorteia a classe uniformemente.
+O desempenho esperado sem sinal é o dele, e não o de um classificador que responde sempre a classe
+majoritária.
 
 ### 9.3 Critério de estabilidade
 
@@ -320,26 +323,45 @@ Os testes cobrirão, no mínimo:
 
 ## 16. Pendências
 
-### 16.1 O cenário nulo não é um controle negativo suficiente (em aberto)
+### 16.1 Baseline de chance em §9.2 (decidido e aplicado)
 
-Observado na execução de 08/12/2026, com os limiares de §9.3 exatamente como especificados: o
-cenário `null` marca o tálamo como estável. Duas causas medidas:
+Observado em 08/12/2026: com o baseline majoritário, o cenário `null` marcava o tálamo como
+estável. A árvore obtinha macro-F1 0,216 no `null`, o mesmo que um preditor aleatório uniforme
+(0,212), enquanto o baseline majoritário obtinha 0,067 — o critério `Δ ≥ 0,02` era satisfeito sem
+nenhum sinal.
 
-- o baseline de §9.2 (`most_frequent`) obtém macro-F1 0,067, enquanto preditores de chance obtêm
-  0,195 (`stratified`) e 0,212 (`uniform`) nas mesmas partições; a árvore do pipeline obtém 0,216.
-  O critério `Δ ≥ 0,02` é satisfeito sem nenhum sinal;
-- os 14 volumes compartilham o fator de tamanho do gerador (correlação média fora da diagonal
-  0,293), o que produz frequência de seleção alta sem diferença entre classes.
+**Decisão do responsável, aplicada:** §9.2 passa a usar `DummyClassifier(strategy="uniform",
+random_state=seed_r)`. Efeito medido nas 30 repetições:
 
-Decisão pendente do responsável. Opções e efeito medido no cenário `null`, pelas medianas
-observadas:
+| Cenário | árvore | baseline de chance | Δ mediano | vitórias | regiões estáveis |
+|---|---|---|---|---|---|
+| `null` | 0,216 | 0,212 | +0,003 | 0,40 | nenhuma |
+| `weak` | 0,223 | 0,212 | +0,011 | 0,40 | nenhuma |
+| `confounded` | 0,201 | 0,212 | −0,004 | 0,30 | nenhuma |
 
-1. **Baseline de chance em §9.2**: comparar com `DummyClassifier(strategy="uniform")` em vez de
-   `most_frequent`. O Δ mediano cai de 0,150 para 0,004 e a região deixa de ser marcada como
-   estável. Com `stratified` o Δ cai para 0,021, ainda no limiar.
-2. **Controle negativo em §9.3**: exigir que a região não seja marcada como estável quando a
-   mesma auditoria roda no cenário `null`.
-3. **Permutação**: comparar o Δ observado com a distribuição de Δ sob rótulos permutados.
+O objetivo foi atingido: o cenário `null` deixou de marcar qualquer região como estável. Os
+limiares de §9.3 (0,60; 0,80; 0,02) não foram alterados.
 
-Nenhuma opção foi aplicada: §9.2 e §9.3 permanecem como especificados até decisão do responsável.
+### 16.2 O cenário `weak` não é detectável por este método (em aberto)
 
+Com o baseline de chance, nenhum cenário marca região estável — inclusive o `weak`, onde há
+efeitos plantados. A macro-F1 da árvore no `weak` (0,223) está 0,007 acima da do `null` (0,216):
+os efeitos plantados de 3% a 8%, com ruído de 12% e 60 participantes por classe, não são
+detectáveis de forma reproduzível nesta amostra.
+
+Decisão pendente do responsável:
+
+1. **Aumentar os efeitos plantados do gerador.** São parâmetros didáticos, não limiares da spec.
+   Com efeitos maiores, o `weak` passaria a demonstrar a recuperação das regiões plantadas, e o
+   contraste com o `null` ficaria instrutivo.
+2. **Aceitar o resultado.** É honesto: o método se recusa a afirmar estabilidade onde o sinal não
+   é detectável, e o `null` funciona como controle negativo.
+
+### 16.3 Frequência de seleção alta sem sinal (em aberto)
+
+A opção aplicada em §16.1 não ataca este mecanismo. Os 14 volumes compartilham o fator de tamanho
+do gerador (correlação média fora da diagonal 0,293), então a árvore gulosa escolhe repetidamente
+a mesma variável mesmo sem diferença entre classes: `Rthal` tem frequência de seleção 1,00 no
+`null`. Consequência: os rótulos `partially_stable` dos três cenários não correspondem às regiões
+plantadas. Opções: controle negativo em §9.3, ou comparação com a distribuição de Δ sob rótulos
+permutados. Nenhuma aplicada.

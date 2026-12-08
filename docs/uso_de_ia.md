@@ -21,7 +21,7 @@ O uso da IA não constitui revisão científica independente. A validação do c
 
 ## IA como componente
 
-A árvore de decisão é um modelo de machine learning supervisionado local. Na versão atual, ela é treinada e avaliada em uma única partição estratificada 60/20/20 (profundidade escolhida na validação, reajuste em treino+validação, avaliação no teste reservado) e comparada com um classificador majoritário. A auditoria de estabilidade com partições repetidas está descrita na especificação, mas ainda não foi implementada. O componente não é um LLM e não realiza chamada remota durante a análise.
+A árvore de decisão é um modelo de machine learning supervisionado local. Ela é treinada e avaliada em 30 repetições de partições estratificadas 60/20/20 (profundidade escolhida na validação, reajuste em treino+validação, avaliação no teste reservado) e comparada com um preditor de chance (`DummyClassifier(strategy="uniform")`). A auditoria de estabilidade está implementada: frequência de seleção na árvore final, ablação leave-one-region-out e leave-one-feature-out, e as variáveis derivadas de §6 como configurações secundárias. O componente não é um LLM e não realiza chamada remota durante a análise.
 
 ## Separação epistêmica
 

@@ -246,6 +246,11 @@ def make_model(depth, seed):
                                         class_weight='balanced', random_state=seed))])
 
 
+def make_baseline(seed):
+    """Baseline de §9.2: preditor de chance, sem uso dos volumes."""
+    return DummyClassifier(strategy='uniform', random_state=seed)
+
+
 def evaluate(y, prediction, classes):
     return {
         'accuracy': float(accuracy_score(y, prediction)),
@@ -285,7 +290,7 @@ def repetition(x, y, seed=42, names=None, transform=None):
     final_train = np.concatenate([train, validation])
     x_final = np.concatenate([x_train, x_validation])
     model = make_model(best['max_depth'], seed).fit(x_final, y[final_train])
-    baseline = DummyClassifier(strategy='most_frequent').fit(x_final, y[final_train])
+    baseline = make_baseline(seed).fit(x_final, y[final_train])
     classes = sorted(set(y.tolist()))
     tree_metrics = evaluate(y[test], model.predict(x_test), classes)
     baseline_metrics = evaluate(y[test], baseline.predict(x_test), classes)
@@ -717,7 +722,7 @@ def build_manifest(result, input_path, knowledge, meta):
                        'class_weight': 'balanced', 'criterion': 'gini',
                        'imputation': 'median', 'selection_metric': 'macro_f1',
                        'split': 'stratified 60/20/20; final fit train+validation',
-                       'baseline': 'DummyClassifier(strategy="most_frequent")',
+                       'baseline': 'DummyClassifier(strategy="uniform", random_state=seed_r)',
                        'configs': list(result['configs'])},
         'input_sha256': hashlib.sha256(Path(input_path).read_bytes()).hexdigest(),
         'python': platform.python_version(),

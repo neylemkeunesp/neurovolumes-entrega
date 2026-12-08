@@ -68,7 +68,7 @@ sobre a confiabilidade dessas estimativas — e o que isso implica para o projet
 
 - A spec trata a normalização por ICV como configuração secundária e exige ajuste apenas no
   treino (§6.1, §8).
-- As 30 repetições, o baseline majoritário e a ablação (§8, §9, §10.3) são a resposta
+- As 30 repetições, o baseline de chance e a ablação (§8, §9, §10.3) são a resposta
   metodológica ao ruído — e é por isso que o relatório deve mostrar distribuição, nunca a
   melhor partição.
 - A proibição de biomarcador e de validade clínica (§3) é coerente com o fato de os efeitos

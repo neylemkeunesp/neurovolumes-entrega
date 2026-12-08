@@ -3,9 +3,10 @@ import numpy as np
 import pytest
 from sklearn.tree import DecisionTreeClassifier
 
-from neurovolumes import (DEPTHS, FEATURES, THRESHOLDS, load_table, make_model, metric_summaries,
-                          rank_distribution, repetition, run_repetitions, selection_frequency,
-                          split_features, split_indices, summarize, synthetic, win_rate)
+from neurovolumes import (DEPTHS, FEATURES, THRESHOLDS, load_table, make_baseline, make_model,
+                          metric_summaries, rank_distribution, repetition, run_repetitions,
+                          selection_frequency, split_features, split_indices, summarize, synthetic,
+                          win_rate)
 
 
 @pytest.fixture
@@ -40,6 +41,33 @@ def test_model_hyperparameters_match_the_spec():
     assert params['class_weight'] == 'balanced'
     assert params['criterion'] == 'gini'
     assert params['max_depth'] == 3
+
+
+def test_baseline_ignores_the_features():
+    """§9.2: o baseline é um preditor de chance — não usa os volumes."""
+    x = np.array([[1., 2.], [3., 4.], [5., 6.], [7., 8.]])
+    y = ['A', 'A', 'B', 'B']
+    baseline = make_baseline(42).fit(x, y)
+    assert list(baseline.predict(x)) == list(baseline.predict(np.zeros_like(x)))
+
+
+def test_baseline_predicts_more_than_one_class():
+    """O classificador majoritário responderia uma única classe."""
+    x = np.zeros((30, 2))
+    y = ['A'] * 10 + ['B'] * 10 + ['C'] * 10
+    assert len(set(make_baseline(42).fit(x, y).predict(x))) > 1
+
+
+def test_baseline_is_a_chance_level_predictor(table):
+    result = repetition(table['x'], table['y'], 42)
+    matrix = np.array(result['baseline']['confusion_matrix'])
+    assert int((matrix.sum(axis=0) > 0).sum()) > 1
+
+
+def test_baseline_uses_the_repetition_seed(table):
+    first = repetition(table['x'], table['y'], 42)['baseline']
+    second = repetition(table['x'], table['y'], 42)['baseline']
+    assert first == second
 
 
 def test_split_features_lists_only_split_nodes():
