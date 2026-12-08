@@ -13,4 +13,4 @@ O esquema, as categorias, os IDs SYN-, as contagens e o checksum foram conferido
 ID, alvo, ICV e campos demográficos estão excluídos dos preditores. A seleção usa treino/validação, sem ajustar no teste. Relatório, JSON e manifesto foram regenerados.
 
 ## Limites
-Não houve análise de pacientes, validação externa, revisão clínica ou medição percentual de cobertura. O vídeo ainda não foi gravado. Este repositório foi criado sem histórico e não contém a base real em nenhum commit; o repositório anterior, privado, não faz parte da entrega.
+Não houve análise de pacientes, validação externa, revisão clínica ou medição percentual de cobertura. O vídeo do pitch, com narração do autor, está em docs/video/pitch_neurovolumes.mp4 (6min53s). Este repositório foi criado sem histórico e não contém a base real em nenhum commit; o repositório anterior, privado, não faz parte da entrega.
