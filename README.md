@@ -48,6 +48,12 @@ Artefatos: `report.html`, `metrics.json`, `stability.csv`, `ablation.csv`, `conf
 | Base de conhecimento e wiki | knowledge/regions.yaml; docs/wiki/index.md |
 | Artefatos de uma execução | examples/demo/ (metrics.json, stability.csv, ablation.csv, confusion_matrix.csv, manifest.yaml, report.html) |
 | Vídeo de 4 a 8 minutos | docs/video/pitch_neurovolumes.mp4 (6min53s, narração do autor); roteiro em docs/roteiro_video.md |
+| Licença | LICENSE (GNU GPL v3) |
 
 ## Dados e histórico
 A versão atual contém somente CSV sintético rastreado. **Este repositório foi criado sem histórico: nenhum commit contém dados reais.** O repositório anterior, privado, contém a base real e não deve ser tornado público. O pacote demonstrativo não inclui arquivos reais.
+
+## Licença
+Copyright (C) 2026 Ney Lemke. Distribuído sob a **GNU General Public License v3** (GPL-3.0-only);
+o texto completo está em `LICENSE`. A licença cobre código, documentação, base de conhecimento,
+wiki e os CSV sintéticos gerados por este repositório.
