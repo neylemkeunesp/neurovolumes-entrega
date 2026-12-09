@@ -237,7 +237,7 @@ O pipeline produzirá:
 
 `stability.csv` e `ablation.csv` terão uma coluna `config` identificando a configuração (`raw` para o modelo principal).
 
-O `manifest.yaml` será JSON compatível com YAML 1.2 e conterá `spec_version`, `scenario`, `planted_effects`, `data_kind`, `seed_base`, `repetitions`, `seeds`, `thresholds` (0,60; 0,80; 0,02), `schema`, `diagnostic_categories`, `partitions`, `parameters`, `input_sha256` (SHA-256 do arquivo de entrada), `python`, `versions` e `timestamp`.
+O `manifest.yaml` será JSON compatível com YAML 1.2 e conterá `spec_version`, `scenario`, `planted_effects`, `data_kind`, `seed_base`, `repetitions`, `seeds`, `thresholds` (0,60; 0,80; 0,02), `schema`, `diagnostic_categories`, `partitions`, `parameters` (incluindo `permutations`, `permutation_seed` e `permutation_rule`), `input_sha256` (SHA-256 do arquivo de entrada), `python`, `versions` e `timestamp`.
 
 ## 11. Relatório
 
@@ -290,7 +290,7 @@ python neurovolumes.py generate --scenario null --output data/null.csv --seed 42
 python neurovolumes.py run --input data/null.csv --scenario null --output outputs/null-run-$(date +%Y%m%d-%H%M%S)
 ```
 
-A CLI aceita `--scenario`, `--missing-vol`, `--missing-demo`, `--repetitions` e `--force`. Sem `--force`, cada execução exige um caminho de saída novo, para não sobrescrever evidência anterior.
+A CLI aceita `--scenario`, `--missing-vol`, `--missing-demo`, `--repetitions`, `--permutations` e `--force`. Sem `--force`, cada execução exige um caminho de saída novo, para não sobrescrever evidência anterior.
 
 Os testes cobrirão, no mínimo:
 
@@ -357,11 +357,37 @@ Decisão pendente do responsável:
 2. **Aceitar o resultado.** É honesto: o método se recusa a afirmar estabilidade onde o sinal não
    é detectável, e o `null` funciona como controle negativo.
 
-### 16.3 Frequência de seleção alta sem sinal (em aberto)
+### 16.3 Frequência de seleção alta sem sinal (medido; critério em aberto)
 
-A opção aplicada em §16.1 não ataca este mecanismo. Os 14 volumes compartilham o fator de tamanho
-do gerador (correlação média fora da diagonal 0,293), então a árvore gulosa escolhe repetidamente
-a mesma variável mesmo sem diferença entre classes: `Rthal` tem frequência de seleção 1,00 no
-`null`. Consequência: os rótulos `partially_stable` dos três cenários não correspondem às regiões
-plantadas. Opções: controle negativo em §9.3, ou comparação com a distribuição de Δ sob rótulos
-permutados. Nenhuma aplicada.
+**Instrumento implementado.** `permutation_null` (§16.3): embaralha os rótulos, preservando as
+variáveis e as marginais de classe, e repete o mesmo procedimento das 30 repetições para cada uma
+das `P` permutações (`P = 20` por padrão, semente `seed_base + 1000000`). O nulo entra em
+`metrics.json`, `stability.csv`, `manifest.yaml` e no relatório, e a regra pré-especificada é:
+a frequência observada só conta como evidência se exceder o máximo do nulo — teste unilateral de
+permutação, nível `1/(P+1)` ≈ 4,8%.
+
+**Calibração do instrumento.** No cenário `null`, a média das frequências observadas (0,607) cai
+dentro da distribuição das médias nulas (0,517 a 0,662; 6 de 20 permutações com média maior ou
+igual). O nulo se comporta como rótulos permutados, como deve ser.
+
+**Resultado medido.** Frequência de seleção por variável, 30 repetições:
+
+| Cenário | variáveis acima do nulo | média observada | média nula | permutações com média ≥ observada |
+|---|---|---|---|---|
+| `null` | 2 de 14 (`Lcaud`, `Rthal`) | 0,607 | 0,575 | 6 de 20 |
+| `weak` | 0 de 14 | 0,590 | 0,567 | 7 de 20 |
+| `confounded` | 1 de 14 (`Raccumb`) | 0,552 | 0,578 | 14 de 20 |
+
+Duas consequências:
+
+1. **O limiar de 0,60 de §9.3 não é uma barra meaningful.** Sob nenhum sinal, cada variável é
+   selecionada em média em 57,5% das repetições, e os máximos por variável chegam a 0,87–1,00.
+   O limiar de 0,60 fica na média do comportamento sem sinal.
+2. **Os efeitos plantados do `weak` não elevam a frequência de seleção.** Nenhuma variável excede
+   o próprio nulo, e a média global é indistinguível da nula (7 de 20). A frequência de seleção
+   não carrega informação sobre o sinal plantado neste gerador.
+
+**Decisão pendente do responsável:** substituir o limiar fixo de 0,60 pelo teste de permutação em
+§9.3. Efeito medido hoje: nenhum veredito muda, porque o critério 2 já reprova todos os cenários —
+mas o critério 1 deixaria de tratar ruído como seleção frequente, o que passaria a importar se os
+efeitos plantados forem aumentados (§16.2). Enquanto isso, o nulo é reportado como diagnóstico.

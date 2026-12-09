@@ -1219,7 +1219,10 @@
       "icv_norm",
       "asymmetry",
       "systems"
-    ]
+    ],
+    "permutations": 20,
+    "permutation_seed": 1000042,
+    "permutation_rule": "a frequência observada deve exceder o máximo do nulo: teste unilateral de permutação, nível 1/(P+1)"
   },
   "input_sha256": "4e05f7b70d976046063dfb81244424e5069fa4dd231d581d3fef51ed2b6122fa",
   "python": "3.14.9",
@@ -1234,5 +1237,5 @@
     "project": "NeuroAtlas Robust",
     "scope": "literature-informed domain metadata; not clinical validation"
   },
-  "timestamp": "2026-12-08T17:50:26.784127+00:00"
+  "timestamp": "2026-12-09T10:44:13.120291+00:00"
 }

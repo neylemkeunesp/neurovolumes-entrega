@@ -324,6 +324,28 @@ def run_repetitions(x, y, seed_base=42, repetitions=30, names=None, transform=No
     return [repetition(x, y, seed_base + r, names, transform) for r in range(repetitions)]
 
 
+def permutation_null(x, y, seed_base=42, repetitions=30, permutations=20, names=None):
+    """Distribuição nula da frequência de seleção sob rótulos permutados (§16.3).
+
+    Preserva as variáveis e as marginais de classe e destrói apenas a relação entre rótulo
+    e volumes, que é o que o critério de frequência precisa medir. Para cada permutação,
+    repete o mesmo procedimento das repetições observadas.
+    """
+    if permutations < 1:
+        raise ValueError('Use pelo menos uma permutação.')
+    names = list(names or FEATURES)
+    rng = np.random.default_rng(seed_base + PERMUTATION_SEED_OFFSET)
+    values = {name: [] for name in names}
+    for _ in range(permutations):
+        permuted = rng.permutation(np.asarray(y))
+        frequency, _ = selection_frequency(
+            run_repetitions(x, permuted, seed_base, repetitions, names), names)
+        for name in names:
+            values[name].append(frequency[name])
+    return {name: {'null_values': values[name], 'null_max': max(values[name]),
+                   'null_mean': sum(values[name]) / len(values[name])} for name in names}
+
+
 def summarize(values):
     """Distribuição: mediana, quartis, extremos e desvio padrão."""
     v = np.asarray(values, dtype=float)
@@ -590,6 +612,9 @@ def bilateral_correlation(table, knowledge, seed_base=42, repetitions=30):
 
 
 SPEC_VERSION = '1.0'
+PERMUTATION_SEED_OFFSET = 1_000_000
+PERMUTATION_RULE = ('a frequência observada deve exceder o máximo do nulo: teste unilateral '
+                    'de permutação, nível 1/(P+1)')
 
 
 def read_sidecar(input_path):
@@ -622,7 +647,7 @@ def confusion_totals(results, classes):
     return total.tolist()
 
 
-def stability_rows(configs, knowledge, verdicts):
+def stability_rows(configs, knowledge, verdicts, null=None):
     """Uma linha por configuração e variável, com o veredito apenas na configuração raw."""
     region_of, status_of = {}, {}
     for region in knowledge['regions']:
@@ -642,6 +667,7 @@ def stability_rows(configs, knowledge, verdicts):
             else:
                 verdict, claim = '', ''
             ranks = entry['ranks'][feature]
+            null_entry = (null or {}).get('features', {}).get(feature) if name == 'raw' else None
             rows.append({'config': name, 'feature': feature, 'region': region,
                          'mapping_status': status,
                          'selection_frequency': round(entry['frequency'][feature], 4),
@@ -649,6 +675,9 @@ def stability_rows(configs, knowledge, verdicts):
                          'rank_median': ranks['median'], 'rank_q1': ranks['q1'],
                          'rank_q3': ranks['q3'], 'rank_min': ranks['min'],
                          'rank_max': ranks['max'], 'rank_std': ranks['std'],
+                         'null_max': '' if null_entry is None else round(null_entry['null_max'], 4),
+                         'null_mean': '' if null_entry is None else round(null_entry['null_mean'], 4),
+                         'exceeds_null': '' if null_entry is None else str(null_entry['exceeds_null']),
                          'enters_thresholds': str(entry['enters_thresholds']),
                          'verdict': verdict, 'claim': claim})
     return rows
@@ -723,7 +752,11 @@ def build_manifest(result, input_path, knowledge, meta):
                        'imputation': 'median', 'selection_metric': 'macro_f1',
                        'split': 'stratified 60/20/20; final fit train+validation',
                        'baseline': 'DummyClassifier(strategy="uniform", random_state=seed_r)',
-                       'configs': list(result['configs'])},
+                       'configs': list(result['configs']),
+                       'permutations': (result['permutation_null']['permutations']
+                                        if result['permutation_null'] else 0),
+                       'permutation_seed': result['seed_base'] + PERMUTATION_SEED_OFFSET,
+                       'permutation_rule': PERMUTATION_RULE},
         'input_sha256': hashlib.sha256(Path(input_path).read_bytes()).hexdigest(),
         'python': platform.python_version(),
         'versions': {package: importlib.metadata.version(package)
@@ -766,7 +799,17 @@ def html_report(result, manifest, knowledge):
                       f"{row['delta_summary']['median']:.3f}",
                       f"{row['effect_vs_full']:+.3f}"]
                      for row in result['ablation']]
-    frequency_rows = [[name] + [f'{raw["frequency"][name]:.2f}'] for name in raw['names']]
+    null = result.get('permutation_null')
+    if null:
+        frequency_headers = ['Variável', 'Frequência', 'Nulo (máx)', 'Nulo (média)', 'Acima do nulo']
+        frequency_rows = [[name, f'{raw["frequency"][name]:.2f}',
+                           f'{null["features"][name]["null_max"]:.2f}',
+                           f'{null["features"][name]["null_mean"]:.2f}',
+                           'sim' if null['features'][name]['exceeds_null'] else 'não']
+                          for name in raw['names']]
+    else:
+        frequency_headers = ['Variável', 'Frequência']
+        frequency_rows = [[name, f'{raw["frequency"][name]:.2f}'] for name in raw['names']]
     classes = result['confusion_matrix']['classes']
     matrix_rows = [[observed] + list(row) for observed, row in zip(classes, result['confusion_matrix']['matrix'])]
     cards = []
@@ -818,7 +861,10 @@ Não utilizar para decisões clínicas individuais.</p>
 <strong>{raw['win_rate']:.2f}</strong> das repetições (limiar de §9.3: 0,80).</p>
 <h3>Estabilidade de seleção</h3>
 <p>Frequência de seleção: a variável é nó de divisão na árvore final da repetição.</p>
-{_table(['Variável', 'Frequência'], frequency_rows)}
+<p>Nulo por permutação: frequência esperada quando os rótulos são embaralhados, preservando as
+variáveis e as marginais de classe. Uma frequência só conta como evidência de sinal quando
+excede o máximo do nulo.</p>
+{_table(frequency_headers, frequency_rows)}
 <h3>Veredito por região (§9.3)</h3>
 {_table(['Região', 'Status', 'Claim', 'Frequência', 'Motivos'], verdict_rows)}
 <h3>Configurações</h3>
@@ -847,12 +893,14 @@ literalmente e <code>NA_Psychosis</code> não é reinterpretada como esquizofren
 
 
 def run(input_path, output, data_kind='synthetic', seed=42, scenario=None, repetitions=30,
-        force=False):
+        permutations=20, force=False):
     """Executa a auditoria completa e escreve os artefatos de §10.4."""
     if data_kind != 'synthetic':
         raise ValueError('Este projeto demonstrativo aceita somente dados sintéticos.')
     if repetitions < 1:
         raise ValueError('Use pelo menos uma repetição.')
+    if permutations < 0:
+        raise ValueError('O número de permutações não pode ser negativo.')
     output = Path(output)
     if output.exists():
         if not force:
@@ -866,6 +914,17 @@ def run(input_path, output, data_kind='synthetic', seed=42, scenario=None, repet
     raw = configs['raw']
     ablation_rows = ablation(table['x'], table['y'], seed, repetitions, knowledge, full=raw['results'])
     verdicts = region_verdicts(raw['frequency'], raw['results'], ablation_rows, knowledge)
+    null = None
+    if permutations:
+        null_raw = permutation_null(table['x'], table['y'], seed, repetitions, permutations,
+                                    raw['names'])
+        null = {'permutations': permutations, 'seed': seed + PERMUTATION_SEED_OFFSET,
+                'rule': PERMUTATION_RULE,
+                'features': {name: {'observed': raw['frequency'][name],
+                                    'null_max': entry['null_max'], 'null_mean': entry['null_mean'],
+                                    'null_values': entry['null_values'],
+                                    'exceeds_null': raw['frequency'][name] > entry['null_max']}
+                             for name, entry in null_raw.items()}}
     classes = sorted(set(table['y'].tolist()))
     result = {
         'data_kind': data_kind, 'scenario': scenario, 'seed_base': seed,
@@ -881,6 +940,7 @@ def run(input_path, output, data_kind='synthetic', seed=42, scenario=None, repet
                                         for name in ('train', 'validation', 'test')}}
                            for r in raw['results']]},
         'configs': configs, 'ablation': ablation_rows, 'region_verdicts': verdicts,
+        'permutation_null': null,
         'asymmetry': asymmetry_record(table, knowledge, seed, repetitions),
         'bilateral_correlation': bilateral_correlation(table, knowledge, seed, repetitions),
         'confusion_matrix': {'config': 'raw', 'classes': classes,
@@ -894,7 +954,7 @@ def run(input_path, output, data_kind='synthetic', seed=42, scenario=None, repet
         json.dumps(result, ensure_ascii=False, indent=2, default=_json_default), encoding='utf-8')
     (output / 'manifest.yaml').write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, default=_json_default), encoding='utf-8')
-    write_csv(output / 'stability.csv', stability_rows(configs, knowledge, verdicts))
+    write_csv(output / 'stability.csv', stability_rows(configs, knowledge, verdicts, null))
     write_csv(output / 'ablation.csv', ablation_csv_rows(ablation_rows))
     write_csv(output / 'confusion_matrix.csv',
               confusion_csv_rows(result['confusion_matrix']['matrix'], classes))
@@ -918,6 +978,7 @@ def main():
     runner.add_argument('--output', type=Path, required=True)
     runner.add_argument('--seed', type=int, default=42)
     runner.add_argument('--repetitions', type=int, default=30)
+    runner.add_argument('--permutations', type=int, default=20)
     runner.add_argument('--scenario', choices=SCENARIOS)
     runner.add_argument('--data-kind', choices=['synthetic'], default='synthetic')
     runner.add_argument('--force', action='store_true')
@@ -932,7 +993,7 @@ def main():
                               'missing_demo': meta['missing_demo']}, ensure_ascii=False))
         else:
             result = run(args.input, args.output, args.data_kind, args.seed, args.scenario,
-                         args.repetitions, args.force)
+                         args.repetitions, args.permutations, args.force)
             raw = result['configs']['raw']
             print(json.dumps({
                 'data_kind': result['data_kind'], 'scenario': result['scenario'],

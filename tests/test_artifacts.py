@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from neurovolumes import COLUMNS, DIAGNOSES, FEATURES, SCENARIOS, load_knowledge, run, synthetic
+from neurovolumes import (COLUMNS, DIAGNOSES, FEATURES, PERMUTATION_SEED_OFFSET, SCENARIOS,
+                          load_knowledge, run, synthetic)
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -21,7 +22,7 @@ def base(tmp_path):
 
 @pytest.fixture
 def small_run(base, tmp_path):
-    return run(base, tmp_path / 'out', 'synthetic', seed=42, repetitions=3)
+    return run(base, tmp_path / 'out', 'synthetic', seed=42, repetitions=3, permutations=2)
 
 
 def read_csv(path):
@@ -31,7 +32,7 @@ def read_csv(path):
 
 def test_run_writes_the_six_artifacts(base, tmp_path):
     out = tmp_path / 'out'
-    run(base, out, 'synthetic', seed=42, repetitions=3)
+    run(base, out, 'synthetic', seed=42, repetitions=3, permutations=2)
     for name in ('report.html', 'metrics.json', 'stability.csv', 'ablation.csv',
                  'confusion_matrix.csv', 'manifest.yaml'):
         assert (out / name).exists(), name
@@ -138,10 +139,10 @@ def test_report_shows_metrics_stability_and_ablation(small_run, tmp_path):
 
 def test_run_refuses_existing_output_and_force_replaces(base, tmp_path):
     out = tmp_path / 'out'
-    run(base, out, 'synthetic', seed=42, repetitions=2)
+    run(base, out, 'synthetic', seed=42, repetitions=2, permutations=2)
     with pytest.raises(ValueError, match='já existe'):
-        run(base, out, 'synthetic', seed=42, repetitions=2)
-    run(base, out, 'synthetic', seed=42, repetitions=2, force=True)
+        run(base, out, 'synthetic', seed=42, repetitions=2, permutations=2)
+    run(base, out, 'synthetic', seed=42, repetitions=2, permutations=2, force=True)
     assert (out / 'metrics.json').exists()
 
 
@@ -163,8 +164,8 @@ def test_run_rejects_scenario_mismatch(base, tmp_path):
 
 
 def test_run_is_reproducible(base, tmp_path):
-    first = run(base, tmp_path / 'a', 'synthetic', seed=42, repetitions=3)
-    second = run(base, tmp_path / 'b', 'synthetic', seed=42, repetitions=3)
+    first = run(base, tmp_path / 'a', 'synthetic', seed=42, repetitions=3, permutations=2)
+    second = run(base, tmp_path / 'b', 'synthetic', seed=42, repetitions=3, permutations=2)
     assert first == second
     assert (tmp_path / 'a' / 'metrics.json').read_text(encoding='utf-8') == \
         (tmp_path / 'b' / 'metrics.json').read_text(encoding='utf-8')
@@ -180,6 +181,51 @@ def test_metrics_json_is_written_and_complete(small_run, tmp_path):
     assert set(metrics['asymmetry']) == set(metrics['bilateral_correlation'])
 
 
+def test_metrics_record_the_permutation_null(small_run, tmp_path):
+    metrics = json.loads((tmp_path / 'out' / 'metrics.json').read_text(encoding='utf-8'))
+    null = metrics['permutation_null']
+    assert null['permutations'] == 2
+    assert null['seed'] == 42 + PERMUTATION_SEED_OFFSET
+    assert set(null['features']) == set(FEATURES)
+    for name, entry in null['features'].items():
+        assert entry['observed'] == metrics['configs']['raw']['frequency'][name]
+        assert entry['exceeds_null'] == (entry['observed'] > entry['null_max'])
+        assert len(entry['null_values']) == 2
+
+
+def test_stability_csv_reports_the_null_only_for_raw(small_run, tmp_path):
+    rows = read_csv(tmp_path / 'out' / 'stability.csv')
+    raw = {row['feature']: row for row in rows if row['config'] == 'raw'}
+    for feature in FEATURES:
+        assert raw[feature]['null_max'] != ''
+        assert raw[feature]['exceeds_null'] in {'True', 'False'}
+    for row in rows:
+        if row['config'] != 'raw':
+            assert row['null_max'] == ''
+            assert row['exceeds_null'] == ''
+
+
+def test_manifest_records_the_permutation_parameters(small_run, tmp_path):
+    manifest = json.loads((tmp_path / 'out' / 'manifest.yaml').read_text(encoding='utf-8'))
+    parameters = manifest['parameters']
+    assert parameters['permutations'] == 2
+    assert parameters['permutation_seed'] == 42 + PERMUTATION_SEED_OFFSET
+    assert 'permutação' in parameters['permutation_rule']
+
+
+def test_report_shows_the_null_comparison(small_run, tmp_path):
+    html = (tmp_path / 'out' / 'report.html').read_text(encoding='utf-8')
+    assert 'Nulo (máx)' in html
+    assert 'Acima do nulo' in html
+    for feature in FEATURES:
+        assert feature in html
+
+
+def test_run_without_permutations_has_no_null(base, tmp_path):
+    result = run(base, tmp_path / 'out', 'synthetic', seed=42, repetitions=2, permutations=0)
+    assert result['permutation_null'] is None
+
+
 def test_cli_accepts_the_spec_flags():
     generate = subprocess.run([sys.executable, str(REPO / 'neurovolumes.py'), 'generate', '--help'],
                               capture_output=True, text=True, check=True).stdout
@@ -187,7 +233,7 @@ def test_cli_accepts_the_spec_flags():
         assert flag in generate, flag
     runner = subprocess.run([sys.executable, str(REPO / 'neurovolumes.py'), 'run', '--help'],
                             capture_output=True, text=True, check=True).stdout
-    for flag in ('--scenario', '--repetitions', '--force'):
+    for flag in ('--scenario', '--repetitions', '--permutations', '--force'):
         assert flag in runner, flag
 
 
@@ -201,7 +247,8 @@ def test_cli_runs_the_three_scenarios(tmp_path):
         out = tmp_path / f'out-{scenario}'
         done = subprocess.run([sys.executable, str(REPO / 'neurovolumes.py'), 'run',
                                '--input', str(data), '--output', str(out),
-                               '--scenario', scenario, '--repetitions', '3'],
+                               '--scenario', scenario, '--repetitions', '3',
+                               '--permutations', '2'],
                               check=True, capture_output=True, text=True)
         assert 'macro_f1' in done.stdout
         manifest = json.loads((out / 'manifest.yaml').read_text(encoding='utf-8'))

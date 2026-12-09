@@ -35,9 +35,22 @@ com ruído de 12% e 60 participantes por classe, não são detectáveis de forma
 amostra. Isso é um resultado honesto do método, não um defeito de implementação, e está
 registrado como pendência em §16.2.
 
-A frequência de seleção continua alta sem sinal: `Rthal` tem frequência 1,00 no `null`, porque os
-14 volumes compartilham o fator de tamanho do gerador (correlação média 0,293). Os rótulos
-`partially_stable` dos três cenários não correspondem às regiões plantadas. Pendência em §16.3.
+## Nulo por permutação da frequência de seleção (§16.3)
+
+Instrumento: embaralha os rótulos preservando as variáveis e as marginais de classe, e repete o
+mesmo procedimento das 30 repetições para cada uma das 20 permutações. Regra pré-especificada: a
+frequência observada só conta como evidência se exceder o máximo do nulo, nível 1/(P+1) ≈ 4,8%.
+
+| Cenário | variáveis acima do nulo | média observada | média nula | permutações com média ≥ observada |
+|---|---|---|---|---|
+| `null` | 2 de 14 (`Lcaud`, `Rthal`) | 0,607 | 0,575 | 6 de 20 |
+| `weak` | 0 de 14 | 0,590 | 0,567 | 7 de 20 |
+| `confounded` | 1 de 14 (`Raccumb`) | 0,552 | 0,578 | 14 de 20 |
+
+O instrumento está calibrado: no `null`, a média observada cai dentro da distribuição nula. E o
+resultado é conclusivo: os efeitos plantados do `weak` não elevam a frequência de seleção acima do
+nulo, e o limiar de 0,60 de §9.3 fica na média do comportamento sem sinal (57,5%). A frequência de
+seleção não carrega informação sobre o sinal plantado neste gerador. Critério em aberto em §16.3.
 
 ## Limites
 Não houve análise de pacientes, validação externa, revisão clínica ou medição percentual de

@@ -27,7 +27,10 @@ metadados do gerador.</p>
 <strong>0.47</strong> das repetições (limiar de §9.3: 0,80).</p>
 <h3>Estabilidade de seleção</h3>
 <p>Frequência de seleção: a variável é nó de divisão na árvore final da repetição.</p>
-<table><tr><th>Variável</th><th>Frequência</th></tr><tr><td>Laccumb</td><td>0.57</td></tr><tr><td>Lamyg</td><td>0.60</td></tr><tr><td>Lcaud</td><td>0.67</td></tr><tr><td>Lhippo</td><td>0.87</td></tr><tr><td>Lpal</td><td>0.47</td></tr><tr><td>Lput</td><td>0.50</td></tr><tr><td>Lthal</td><td>0.47</td></tr><tr><td>Ramyg</td><td>0.80</td></tr><tr><td>Raccumb</td><td>0.23</td></tr><tr><td>Rcaud</td><td>0.67</td></tr><tr><td>Rhippo</td><td>0.63</td></tr><tr><td>Rpal</td><td>0.47</td></tr><tr><td>Rput</td><td>0.70</td></tr><tr><td>Rthal</td><td>0.87</td></tr></table>
+<p>Nulo por permutação: frequência esperada quando os rótulos são embaralhados, preservando as
+variáveis e as marginais de classe. Uma frequência só conta como evidência de sinal quando
+excede o máximo do nulo.</p>
+<table><tr><th>Variável</th><th>Frequência</th><th>Nulo (máx)</th><th>Nulo (média)</th><th>Acima do nulo</th></tr><tr><td>Laccumb</td><td>0.57</td><td>0.87</td><td>0.58</td><td>não</td></tr><tr><td>Lamyg</td><td>0.60</td><td>0.93</td><td>0.55</td><td>não</td></tr><tr><td>Lcaud</td><td>0.67</td><td>0.90</td><td>0.58</td><td>não</td></tr><tr><td>Lhippo</td><td>0.87</td><td>0.97</td><td>0.62</td><td>não</td></tr><tr><td>Lpal</td><td>0.47</td><td>0.93</td><td>0.61</td><td>não</td></tr><tr><td>Lput</td><td>0.50</td><td>0.83</td><td>0.58</td><td>não</td></tr><tr><td>Lthal</td><td>0.47</td><td>0.93</td><td>0.58</td><td>não</td></tr><tr><td>Ramyg</td><td>0.80</td><td>0.97</td><td>0.65</td><td>não</td></tr><tr><td>Raccumb</td><td>0.23</td><td>0.90</td><td>0.60</td><td>não</td></tr><tr><td>Rcaud</td><td>0.67</td><td>0.77</td><td>0.51</td><td>não</td></tr><tr><td>Rhippo</td><td>0.63</td><td>0.90</td><td>0.60</td><td>não</td></tr><tr><td>Rpal</td><td>0.47</td><td>1.00</td><td>0.56</td><td>não</td></tr><tr><td>Rput</td><td>0.70</td><td>0.73</td><td>0.53</td><td>não</td></tr><tr><td>Rthal</td><td>0.87</td><td>0.87</td><td>0.59</td><td>não</td></tr></table>
 <h3>Veredito por região (§9.3)</h3>
 <table><tr><th>Região</th><th>Status</th><th>Claim</th><th>Frequência</th><th>Motivos</th></tr><tr><td>nucleus_accumbens</td><td>not_stable</td><td>False</td><td>Laccumb=0.57 / Raccumb=0.23</td><td>nenhuma coluna atinge o limiar de seleção; o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr><tr><td>amygdala</td><td>not_stable</td><td>False</td><td>Lamyg=0.60 / Ramyg=0.80</td><td>o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr><tr><td>caudate</td><td>not_stable</td><td>False</td><td>Lcaud=0.67 / Rcaud=0.67</td><td>o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr><tr><td>hippocampus</td><td>not_stable</td><td>False</td><td>Lhippo=0.87 / Rhippo=0.63</td><td>o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr><tr><td>pallidum</td><td>unresolved</td><td>False</td><td>Lpal=0.47 / Rpal=0.47</td><td>nenhuma coluna atinge o limiar de seleção; o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região; mapping_status unresolved: fora de qualquer claim de estabilidade</td></tr><tr><td>putamen</td><td>partially_stable</td><td>False</td><td>Lput=0.50 / Rput=0.70</td><td>apenas uma coluna atinge o limiar de seleção; o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr><tr><td>thalamus</td><td>partially_stable</td><td>False</td><td>Lthal=0.47 / Rthal=0.87</td><td>apenas uma coluna atinge o limiar de seleção; o modelo não vence o baseline em 80% das repetições; a ablação leave-one-region-out quebra o sinal em alguma região</td></tr></table>
 <h3>Configurações</h3>
@@ -1122,7 +1125,10 @@ literalmente e <code>NA_Psychosis</code> não é reinterpretada como esquizofren
       &quot;icv_norm&quot;,
       &quot;asymmetry&quot;,
       &quot;systems&quot;
-    ]
+    ],
+    &quot;permutations&quot;: 20,
+    &quot;permutation_seed&quot;: 1000042,
+    &quot;permutation_rule&quot;: &quot;a frequência observada deve exceder o máximo do nulo: teste unilateral de permutação, nível 1/(P+1)&quot;
   },
   &quot;input_sha256&quot;: &quot;f69a6d4961b9a9795e393161105d999b6bf546d403d252d0355262c612bbfe3b&quot;,
   &quot;python&quot;: &quot;3.14.9&quot;,
@@ -1137,6 +1143,6 @@ literalmente e <code>NA_Psychosis</code> não é reinterpretada como esquizofren
     &quot;project&quot;: &quot;NeuroAtlas Robust&quot;,
     &quot;scope&quot;: &quot;literature-informed domain metadata; not clinical validation&quot;
   },
-  &quot;timestamp&quot;: &quot;2026-12-08T17:49:57.641356+00:00&quot;
+  &quot;timestamp&quot;: &quot;2026-12-09T10:43:20.618854+00:00&quot;
 }</pre>
 </html>
